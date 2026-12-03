@@ -227,6 +227,9 @@ A curated list of courses, researchers, literature, code, and other resources fo
 - **PARDISO:** [PARDISO](https://www.pardiso-project.org/) Large-scale sparse linear system solver (C/C++, Julia, Fortran, Matlab).
 - **SuiteSparse:** [SuiteSparse](https://people.engr.tamu.edu/davis/suitesparse.html) Large-scale sparse linear system solver.
 
+**Interactive Web Simulations:**
+- **Bridge Stress Test:** [antgames.ai/play/bridge-stress-test](https://antgames.ai/play/bridge-stress-test/) Browser-based 3D structural railway bridge physics & train load-test simulation game built with Three.js WebGL2 (55 levels, custom bridge editor, and Daily Level).
+
 *(To be continued...)*
 
 ## 7 Conferences & Journals
