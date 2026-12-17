@@ -361,6 +361,8 @@ mantaflow：[An extensible framework for fluid simulation](http://mantaflow.com/
 
 Vega：[VEGA FEM LIBRARY](http://barbic.usc.edu/vega/) 有限元
 
+AgentFEM：[钢板冲压与回弹](https://lab.haoming-luo.com/springback/zh.html?frame=71) 可逐帧对比卸载前后的轮廓，附有限元工程和位移场。
+
 NVIDIA Warp: [NVIDIA Warp](https://nvidia.github.io/warp/) 英伟达开源python图形计算库，作者Miles Macklin
 
 [http://david.li/](http://david.li/) ：一个Web3d环境下的物理效果集合库
