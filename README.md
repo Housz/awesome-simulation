@@ -393,6 +393,10 @@ PARDISO：[https://www.pardiso-project.org/](https://www.pardiso-project.org/) �
 
 SuiteSparse：[https://people.engr.tamu.edu/davis/suitesparse.html](https://people.engr.tamu.edu/davis/suitesparse.html) 大规模稀疏线性系统求解
 
+**在线交互仿真：**
+
+Bridge Stress Test：[https://antgames.ai/play/bridge-stress-test/](https://antgames.ai/play/bridge-stress-test/) 基于 WebGL2 / Three.js 的 3D 铁路桥梁结构力学仿真与列车荷载测试沙盒/解谜游戏，包含 55 个关卡、自定义桥梁编辑器与每日关卡
+
 未完待续......
 
 ## 7 Conferences & Journals
