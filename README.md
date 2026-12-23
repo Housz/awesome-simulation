@@ -1,429 +1,226 @@
-整理一下基于物理的模拟/动画（Physics based simulation/animation）方向的课程、研究者、文献和代码等资源.持续更新，欢迎补充！
+# Awesome Simulation
 
-[GitHub: github.com/Housz/awesome-simulation](https://github.com/Housz/awesome-simulation) 
+**计算机图形学中的物理模拟与动画** · Physics-Based Simulation & Animation
 
-[English Version](./README_EN.md)
+一份面向学习者、研究者和开发者的中文指南，收集图形学物理模拟的课程、教材、综述、论文与开源实现。
 
-## 1 课程
+**[学习指南](#学习指南)** · **[研究地图](#研究地图)** · **[资源索引](#资源索引)** · [参与贡献](#参与贡献)
 
-**图形学入门：**
+> 新版中文草稿 · [原版中文资料汇编](https://github.com/Housz/awesome-simulation/blob/a5d7003d1ace87a3d35340826f194caaede53bc6/README.md) · [English · previous edition](./README_EN.md)
 
-【闫令琪】[GAMES101: 现代计算机图形学入门](https://sites.cs.ucsb.edu/~lingqi/teaching/games101.html)
+| 我想…… | 从这里开始 |
+| --- | --- |
+| 写出第一个模拟器 | [运行三个小实验](#三个互动实验) · [选择学习路线](#学习路线) |
+| 研究一种物体或现象 | [刚体、布料、流体、沙雪、火焰等](#a-物理系统与现象) |
+| 弄清模拟为什么穿透、丢失细节或算得太慢 | [按研究问题查找](#b-研究问题与挑战) |
+| 理解 FEM、MPM、IPC 和各种求解器之间的关系 | [按模型与计算方法查找](#c-物理模型与计算方法) |
+| 了解机器学习在模拟中做了什么 | [数据驱动与学习型模拟](#d-数据驱动与学习型模拟) |
+| 跟进近年的研究 | [近期研究进展](#近期研究进展) · [学术社区](#学术社区) |
+| 读论文、找代码或跟踪研究团队 | [课程与综述](#课程与综述) · [代码与工具](#代码与工具) · [研究者与团队](#研究者与团队) |
 
-【刘利刚】[2020年中国科学技术大学《计算机图形学》本科课程](https://www.bilibili.com/video/BV1iT4y1o7oM)
+## 学习指南
 
-【[OpenGL](https://learnopengl-cn.github.io/)】[LearnOpenGL CN (learnopengl-cn.github.io)](https://learnopengl-cn.github.io/) 最好的OpenGL入门教程
+### 三个互动实验
 
-**物理模拟：**
+打开 [Matthias Müller 的 Ten Minute Physics](https://matthias-research.github.io/pages/tenMinutePhysics/index.html)，可以找到下列演示的讲解和源码。每次只改一个条件，先猜测结果，再运行比较。
 
-【王华民】[GAMES103：基于物理的计算机动画入门](http://games-cn.org/games103/) 包括：数学背景知识、刚体、质点弹簧系统、约束、碰撞、软体与有限元、流体等，对新手比较友好.四个作业（刚体、布料、柔性体、流体）采用Unity平台，较容易上手.
+| 浏览器演示 | 试一试 | 继续探索 |
+| --- | --- | --- |
+| [刚体运动](https://matthias-research.github.io/pages/tenMinutePhysics/22-rigidBodies.html) | 在同一场景里改变时间步长，比较相同时刻物体的姿态 | [时间积分与稳定性](#时间积分与稳定性) |
+| [布料折叠](https://matthias-research.github.io/pages/tenMinutePhysics/15-selfCollision.html) | 切换自碰撞开关，观察两层布贴在一起时会发生什么 | [碰撞、接触与摩擦](#碰撞接触与摩擦) |
+| [水体晃动](https://matthias-research.github.io/pages/tenMinutePhysics/18-flip.html) | 显示粒子和网格，分别把滑块移到 PIC 和 FLIP 两端，观察水面平静下来的速度 | [粒子与网格传递](#空间离散与数值框架) |
 
-【胡渊鸣】[GAMES201：高级物理引擎实战指南2020](http://games-cn.org/games201/) 深度广度都非常高，若没有数值计算背景上手难度较大.包括拉格朗日视角、欧拉视角、混合欧拉-拉格朗日视角、高性能物理引擎等话题.
+### 学习路线
 
-【刘天添】[太极图形课](https://space.bilibili.com/1779922645?from=search&seid=3236551890279933972&spm_id_from=333.337.0.0) 采用Taichi语言的图形学课程.包括：图形学介绍、编程基础、Taichi数据结构和性能、动画基础、光线追踪、弹性体（时间积分、有限元、能量求导、隐式积分与线性系统求解）、流体（拉格朗日视角、欧拉视角）等.有作业和答疑.
+- **第一次写物理动画**　跟随王华民的 [GAMES103](https://games-cn.org/games103/) 实现质点弹簧系统。固定两个角，让一块布在重力下垂落，再加一个球形障碍物。
+- **从力学推到代码**　读 Witkin 与 Baraff 的 [Physically Based Modeling](https://www.cs.cmu.edu/~baraff/sigcourse/index.html)，再用 [Physics-Based Simulation](https://phys-sim-book.github.io/) 对照能量、梯度和隐式时间步的实现。
+- **做一个流体模拟器**　从[二维网格流体](https://matthias-research.github.io/pages/tenMinutePhysics/17-fluidSim.html)入手，结合 [Bridson 的流体讲义](https://www.cs.ubc.ca/~rbridson/fluidsimulation/) 理解输运和压力投影，再用 [GAMES201](https://games-cn.org/games201/) 比较欧拉、拉格朗日和混合方法。
+- **开始做研究**　从 [CMU 15-763](https://www.cs.cmu.edu/~15763-s26/) 选一个有 Python 和 CUDA 示例的主题。复现一个算例，再改变网格分辨率或时间步长，同时记录误差与耗时。
 
-【何小伟】[GAMES401-泛动引擎(PeriDyno)物理仿真编程与实践（更新中）](https://www.bilibili.com/video/BV15M4y1U76M/) 基于PeriDyno泛动引擎项目的编程实践课，包括：PeriDyno代码介绍、GPU编程入门和CUDA简介、图形学常用几何算法、刚体动力学并行编程、SPH并行编程、近场动力学并行编程、Vulkan入门等.
+## 研究地图
 
-【李旻辰】[Physics-based Animation of Solids and Fluids](http://www.cs.cmu.edu/~15769-f23/) CMU物理仿真研讨课，内容包括：优化式时间积分，质点弹簧系统，FEM，IPC，布料，刚体，降维仿真，拉格朗日流体，PIC/FLIP，MPM
+[物理系统与现象](#a-物理系统与现象) · [研究问题与挑战](#b-研究问题与挑战) · [物理模型与计算方法](#c-物理模型与计算方法) · [数据驱动与学习型模拟](#d-数据驱动与学习型模拟) · [近期研究进展](#近期研究进展)
 
-【小彭老师】[高性能并行编程与优化系列课程](https://www.bilibili.com/video/BV1fa411r7zp/)，持续更新，包括CMake、现代C++技术（智能指针、模板、函数式、多线程、STL等）、编译器优化、TBB、访存优化、CUDA、稀疏数据结构和量化数据类型、现代OpenGL等.
+可以从**对象**、**问题**或**方法**进入同一条研究路线。以一脚踩进雪地为例，脚印能否保留下来取决于材料如何发生塑性变形，雪与鞋底的相互作用涉及接触，雪被挤开时的大变形则会影响离散方法的选择。
 
-【王希】[GAMES104-现代游戏引擎](https://www.bilibili.com/video/BV1oU4y1R7Km) 第10、11课介绍游戏引擎中的物理系统；第8、9课介绍游戏引擎中的动画技术.
+| 按对象看 | 按问题看 | 按方法看 |
+| --- | --- | --- |
+| [积雪](https://alexey.stomakhin.com/research/snow.html) | [卸载后为何留下脚印？](#材料边界与耦合) | [弹塑性本构](#物理与数学模型) · [材料点法](#空间离散与数值框架) |
+| [衣物](https://www.cs.cmu.edu/~baraff/papers/sig98.pdf) | [布料怎样贴身滑动又不穿透？](#碰撞接触与摩擦) | [接触约束](#数学形式与模拟框架) · [迭代求解](#数值求解与优化) |
+| [烟雾](https://graphics.stanford.edu/papers/smoke/) | [烟气中的小涡旋为何迅速消失？](#输运精度与视觉细节) | [流映射](#空间离散与数值框架) · [多分辨率计算](#降阶自适应与可扩展计算) |
 
-【Ladislav Kavan】[CIS563 Physics based Animation (2014)](https://www.youtube.com/watch?v=Q0D3tUViO6Y&list=PL_a9tY9IhJuM2dIVCH_ZC0Pn5871eDY7_&ab_channel=LadislavKavan) Ladislav的课都是手推公式，很细致.包括：质点弹簧系统、PBD、Shape Matching、PDE基础、FEM、Projective Dynamics、刚体、碰撞等.[CIS563 Physics based Animation (2015)](https://www.youtube.com/watch?v=Zw81lwV65wk&list=PL_a9tY9IhJuPuw5nu-WU7mG8T8MiX4JnY&ab_channel=LadislavKavan) 新增了流体等内容.[补充内容（刘天添）](https://www.youtube.com/user/ltt1598/videos)[CS6660 Physics based Animation (2017)](https://www.youtube.com/watch?v=sSKyQIxdhdA&list=PL_a9tY9IhJuPc7e6r-3DMw_PbYbloKoWM&ab_channel=LadislavKavan) 加入了拉格朗日/哈密顿力学的视角.
+### A 物理系统与现象
 
-【Eitan Grinspun】[Animation and CGI Motion](https://learning.edx.org/course/course-v1:ColumbiaX+CSMM.104x+1T2017/home) （仅在edX平台）Eitan大神讲得很细，手推公式，对初学者非常友好.包括：OED数值积分入门，拉格朗日力学视角，碰撞、接触与摩擦，连续介质力学，有限元，刚体，薄壳与布料，绳子与头发，流体等.
+同一种材料可以有不同的模型。拍沙漏的特写，可能要逐粒计算碰撞。拍整片沙丘滑落，则可以把沙子视为连续介质。
 
-【Matthias Müller】[Ten Minute Physics](https://matthias-research.github.io/pages/tenMinutePhysics/index.html) （更新中）特点是提供JavaScript实现代码，容易上手.包括：JavaScript动画和交互基础、基础3D数学、PBD/XPBD、PBD软体和加速、邻域搜索（spatial hashing）、blender脚本、PBD布料和自碰撞、GPU编程基础（NVIDIA Warp Python）、欧拉视角流体（Semi-Lagrangian）、混合视角流体（PIC、FLIP）、微分方程基础、高度场流体等.
+| 方向 | 典型问题 | 推荐阅读 |
+| --- | --- | --- |
+| 刚体与多体系统 | 大量部件通过关节相连，如何求出它们的运动？ | [刚体动力学综述](https://animation.rwth-aachen.de/publication/0525/) · [M-ABD](https://minsuglly.github.io/mabd/) |
+| 可变形固体 | 如何描述橡胶、肌肉等材料受压后的形变与回弹？ | [三维固体有限元](https://viterbi-web.usc.edu/~jbarbic/femdefo/) · [Dynamic Deformables](https://www.tkim.graphics/DYNAMIC_DEFORMABLES/) |
+| 布料与薄壳 | 如何表现难以拉长却容易弯曲的布面，以及纱线形成的细节？ | [薄壳弯曲模型](https://s2026.conference-schedule.org/presentation/?id=papers_1148&sess=sess102) · [针织物模拟](https://kuiwuchn.github.io/rtstitch.html) |
+| 杆、毛发与纤维 | 怎样区分绳子的弯曲和绕自身轴线的扭转？ | [离散弹性杆](https://www.cs.columbia.edu/cg/rods/) · [Cosserat 杆](https://jerryhsu.io/projects/StableCosseratRods/) |
+| 液体与自由表面 | 如何追踪自由表面，兼顾大尺度波浪和细小液滴？ | [图形学流体综述](https://link.springer.com/article/10.1007/s41095-023-0368-y) · [多尺度两相流](https://alexey.stomakhin.com/research/unifluids.html) |
+| 烟雾、火焰与燃烧 | 如何让火焰随气流卷动，让火势在植被和建筑之间传播？ | [火焰建模](https://graphics.stanford.edu/~henrik/papers/fire/) · [Flamescapes](https://helgewrede.github.io/flamescapes/) |
+| 沙、雪与颗粒材料 | 怎样由单颗粒的形状和接触推断整堆沙的力学性质？ | [沙粒数值均质化](https://visualcomputing.ist.ac.at/publications/2025/HomogenizedSand/) |
+| 断裂、撕裂与切割 | 裂纹何时出现？分离后如何更新几何和连接关系？ | [脆性断裂](https://jamesobrien.com/papers/Obrien-GMA-1999-08/index.html) · [切割模拟综述](https://doi.org/10.1111/cgf.12528) |
+| 传热与相变 | 材料熔化和重新凝固时，温度如何影响运动？ | [相变材料点法](https://disneyanimation.com/publications/augmented-mpm-for-phase-change-and-varied-materials/) |
+| 多物理场耦合 | 木块推开水面时，水又如何改变木块的运动？ | [Eurographics 综述与教程](https://multi.physics-simulation.org/) |
+| 物理声音合成 | 如何从碰撞和振动中生成与画面同步的声音？ | [Stanford CS 448Z](https://graphics.stanford.edu/courses/cs448z/) |
+| 自然与生物现象 | 翅果的几何形状如何影响旋转、下落和传播距离？ | [翅果的仿生设计](https://people.iiis.tsinghua.edu.cn/~taodu/seed/index.html) |
 
-【Adam Bargteil】[SIGGRAPH&#39;19 Course: An Introduction to Physics-Based Animation](https://www.youtube.com/watch?v=b_WJ-HwalwU&ab_channel=ACMSIGGRAPH) Siggraph2019课程，介绍了物理模拟的基本概念，有配套文档.
+### B 研究问题与挑战
 
-【David I.W. Levin】[CSC417/CSC2549 Physics-Based Animation](https://github.com/dilevin/CSC417-physics-based-animation)[YouTube](https://www.youtube.com/channel/UCIM0HrQVDcUYdrZvSwuUJgA/videos)[bilibili](https://www.bilibili.com/video/BV1GB4y1u72S) 拉格朗日力学，质点弹簧系统，FEM，刚体、流体.
+同样是布料穿透，可能是碰撞检测漏掉了接触，也可能是求解器没有充分满足约束。先辨别原因，再比较处理同一问题的不同方法。
 
-【Doug L. James】[CS 5643: Physically Based Animation for Computer Graphics (2015)](https://www.cs.cornell.edu/courses/cs5643/2015sp/) 非常全面的课程，列出了每个方向的经典文献.包括：粒子、矩阵计算、约束动力学、SPH流体、PBF流体、数值积分、隐式求解、PBD、碰撞、刚体、刚体声音、流体、共轭梯度、Shape Matching、破碎、烟雾水体和火的控制、噪声与湍流、动画声音等.[Doug的其他课程](http://graphics.stanford.edu/~djames/teaching/)：[CS 448Z: Physically Based Animation and Sound (2021)](http://graphics.stanford.edu/courses/cs448z/)，[CS 248: Interactive Computer Graphics (2022)](https://gfxcourses.stanford.edu/cs248/winter22)，[CS 348C: Computer Graphics: Animation and Simulation (2022)](http://graphics.stanford.edu/courses/cs348c/)
+#### 碰撞、接触与摩擦
 
-【Jernej Barbič】[CSCI 520 Computer Animation and Simulation](https://viterbi-web.usc.edu/~jbarbic/cs520-s22/)
+- **高速运动时物体相互穿透**　先查两帧之间是否漏检，再查求解过程能否保持几何可行性。对照[连续碰撞检测（CCD）及其基准](https://continuous-collision-detection.github.io/tight_inclusion/)与[增量势接触（IPC）](https://ipc-sim.github.io/)。
+- **接触后应该弹起、贴住还是滑动？**　通过[接触与摩擦课程](https://siggraphcontact.github.io/)比较碰撞恢复、单边约束和摩擦定律。布料、杆件等薄结构还涉及[厚度与自接触](https://ipc-sim.github.io/C-IPC/)。
+- **关节链的连接处出现缝隙**　从[关节演示](https://matthias-research.github.io/pages/tenMinutePhysics/25-joints.html)观察误差，再比较自由度表示、约束柔度和[迭代方法](#数值求解与优化)。
 
-【Jan Bender】[Physics Simulation in Visual Computing](https://interactivecomputergraphics.github.io/physics-simulation/)
+#### 材料、边界与耦合
 
+- **压缩后能否恢复原状？**　比较[弹性与塑性](#物理与数学模型)，再看怎样将颗粒或纱线的细观响应转化为宏观材料参数。
+- **水面分裂、合并时，哪些连接需要更新？**　区分[多材料界面追踪](https://visualcomputing.ist.ac.at/publications/2024/SDTF/)、材料自身断裂和为改善精度而做的[重网格](https://zferg.us/research/in-timestep-remeshing/)。
+- **两种材料适合不同的求解器，如何交换作用力？**　对照[有限元与材料点的显隐式耦合](https://www.physicsbasedanimation.com/2024/07/27/a-dynamic-duo-of-finite-elements-and-material-points/)与[格子玻尔兹曼法（LBM）与 MPM 对空气、水和沙的耦合模拟](https://s2026.conference-schedule.org/presentation/?id=papers_297&sess=sess108)，看界面上交换什么量、何时交换。
 
-**数学基础：**
+#### 输运、精度与视觉细节
 
-矩阵计算基础：[GAMES103数学基础](http://games-cn.org/games103/)[3Blue1Brown线性代数的本质](https://www.bilibili.com/video/BV1ys411472E?spm_id_from=333.999.0.0)[矩阵求导术](https://zhuanlan.zhihu.com/p/24709748)[Numerical Recipes](http://numerical.recipes/book/book.html)[wiki Matrix_calculus](https://en.m.wikipedia.org/wiki/Matrix_calculus)
+- **涡旋消失太快**　先检查速度场的输运误差。比较[流映射对涡旋的保持](https://yuchen-sun-cg.github.io/projects/lfm/)与[小波湍流对细节的补充](https://graphics.stanford.edu/~djames/publication/wavelet-turbulence-for-fluid-simulation/)，区分求解过程中保留的运动和后处理生成的细节。
+- **水量越来越少**　分别检查速度场的散度、液面追踪和固壁边界。可从 [SPH 教程](https://sph-tutorial.physics-simulation.org/)的不可压缩性和边界处理两节入手。
 
-数值分析基础：[数值分析2020春](https://www.bilibili.com/video/BV18741177td) 苏州大学张亚楠老师，深入浅出.教材参考李庆扬《数值分析》第四/五版.
+#### 刚度、规模与计算效率
 
-数值分析进阶：[数值分析 中科大](https://www.bilibili.com/video/BV1T4411D7x5) 布朗大学舒其望.最强中文数值课程.
+- **只有一小块材料很硬，整个求解器却变慢了**　检查线性系统的条件数与迭代次数，阅读[异构子空间校正（HSC）](https://wanghmin.github.io/publication/guo-2026-hsc/)如何处理刚度差异。
+- **想更快地预览高分辨率动画**　比较[模型降阶](#降阶自适应与可扩展计算)和[渐进式布料模拟](https://research.adobe.com/publication/progressive-dynamics-for-cloth-and-shell-animation/)，分别考察预览延迟、最终细节和跨分辨率的一致性。
+- **怎样验证加速是否成立？**　在相同硬件上跑同一段物理时间，报告误差、步数、每步迭代次数和总耗时。接触问题还要检查穿透与漏检，流体问题可检查体积漂移和涡量衰减。
 
-最优化基础：[最优化理论与方法](https://space.bilibili.com/507629580) 上海财经崔雪婷老师.参考教材Stephan Boyd《凸优化》，Jorge Nocedal《Numerical Optimization》等.
+#### 控制、设计与反问题
 
-最优化进阶：[Boyd斯坦福公开课](https://www.bilibili.com/video/BV1Pg4y187Ed) 优化之神Boyd带你谈笑风生.
+- **给定希望出现的形状，怎样反推材料参数？**　[DiffCloth](https://people.csail.mit.edu/liyifei/publication/diffcloth/) 用旋转时裙摆的张角作为设计目标。参见[可微模拟](#可微模拟)中的梯度计算方法。
+- **怎样让创作者直接控制模拟？**　[Mixwell](https://dougjam.github.io/mixwell-2026/) 把流体混合做成画笔。[Disney 的模拟制作流程](https://www.disneyanimation.com/process/simulation/)展示了艺术家如何为衣物、毛发和肌肉设定运动效果。
 
-科学计算基础：[EAS205 Applications of Scientific Computation (2014)](https://www.youtube.com/watch?v=Ikl1wnwIOmM&list=PL_a9tY9IhJuPDEDq97tq0uKXpsTZYBIXe&ab_channel=LadislavKavan) Ladislav Kavan的科学计算基础课程，包括向量矩阵计算、线性变换、线性系统、群论入门、向量空间、最小二乘、奇异值分解等.
+### C 物理模型与计算方法
 
-数值计算书：《Numerical Recipes》，《Matrix Computations》（中文版：《矩阵计算》），《Scientific Computing: An Introductory Survey》（中文版：《科学计算导论》），《Iterative methods for sparse linear systems》，《A multigrid tutorial》.
+一块布落到椅背上，可以用**薄壳模型**描述拉伸和弯曲，用**有限元法**离散布面，用**隐式欧拉法**推进时间，在每一步中加入**接触势**，再用**牛顿法**求解。读论文时，可以沿着这条线找出作者改进了哪一环，其他环节能否沿用。
 
-## 2 研究者、团队
+[模型](#物理与数学模型) · [几何表示](#几何与空间表示) · [空间离散](#空间离散与数值框架) · [时间积分](#时间积分与稳定性) · [模拟框架](#数学形式与模拟框架) · [求解器](#数值求解与优化) · [降阶与自适应](#降阶自适应与可扩展计算) · [计算架构](#计算架构与实现) · [可微模拟](#可微模拟)
 
-[胡渊鸣](https://yuanming.taichi.graphics/) （MIT, 太极图形） [@胡渊鸣](https://www.zhihu.com/people/19787805e0d1f80fe5501ec60be84d6a)[99行代码的《冰雪奇缘》](https://zhuanlan.zhihu.com/p/97700605)
+#### 物理与数学模型
 
-[刘利刚](http://staff.ustc.edu.cn/~lgliu/) （中科大）
+质点弹簧系统直接规定质点之间的作用力。连续介质模型从动量守恒等规律出发，用本构关系描述材料如何响应形变。比较[超弹性材料](https://www.physicsbasedanimation.com/2017/12/14/stable-neo-hookean-flesh-simulation/)与[积雪](#研究地图)时，留意哪些形变会在卸载后恢复，哪些需要作为材料历史保存。
 
-[刘天添](https://tiantianliu.cn/) （UPenn, 太极图形） [@天天添一点儿](https://www.zhihu.com/people/b71d9a706d0216654be0f16cfd0b2b5a)
+#### 几何与空间表示
 
-[王华民](https://web.cse.ohio-state.edu/~wang.3602/index.html) （Ohio State University，style3d） [@wanghmin](https://www.zhihu.com/people/ca6e5cf45df33e1ca946aab6a5295ad2)
+欧拉描述在固定位置观察流动，拉格朗日描述跟随材料运动。想追踪水面，可以显式维护一张三角网格，也可以在网格上存储有符号距离，用零等值面表示边界。两种表示在[界面分裂与合并](#材料边界与耦合)时需要的操作很不同。
 
-[蒋陈凡夫](https://www.math.ucla.edu/~cffjiang/) （UCLA） [@蒋陈凡夫](https://www.zhihu.com/people/346d9a6d4914ba9d4f1fcf7b4e41e514)[从转系生到终身教授：十二年图形学物理模拟的自我回顾](https://zhuanlan.zhihu.com/p/560415998)
+#### 空间离散与数值框架
 
-[张心欣](https://zhxx1987.github.io/) （UBC, 泽森科工） [@张心欣](https://www.zhihu.com/people/9d0cd62f9071c2b003b2ef7b017fb7f5)
+- **网格与粒子**　可以用有限差分法或有限体积法在网格上离散流体方程。对照[光滑粒子流体动力学（SPH）](https://sph-tutorial.physics-simulation.org/)，看看没有固定网格时怎样近似密度和压力梯度。
+- **有限元与材料点**　有限元法（FEM）用单元内的基函数近似连续场。[材料点法（MPM）](https://alexey.stomakhin.com/research/siggraph2016_mpm.pdf)用粒子携带材料状态，在背景网格上更新运动，适合处理大变形。
+- **粒子与网格传递**　回到[水体实验](#三个互动实验)。PIC 用插值后的网格速度更新粒子，FLIP 把网格速度增量加到原粒子速度上。[APIC](https://www.disneyanimation.com/publications/the-affine-particle-in-cell-method/) 还记录局部速度的空间变化。这些传递方案也可以用于 MPM。
+- **流体输运**　半拉格朗日法沿速度场回溯，找到流体微团的出发位置。[流映射（Flow Maps）](#输运精度与视觉细节)记录不同时刻的位置对应关系，可用于减少反复插值造成的耗散。
 
-[李旻辰](https://www.cs.cmu.edu/~minchenl/) （CMU） [@Minchen Li](https://www.zhihu.com/people/9f3ee58deeb19551bd92d9591e4503d7)
+#### 时间积分与稳定性
 
-[费昀](http://yunfei.work/) （Adobe） [@Raymond Fei](https://www.zhihu.com/people/ecf74d1b95762c56eebfe55935655e26)
+读[空间与时间离散](https://phys-sim-book.github.io/simulation-with-optimization/discrete-space-and-time/summary.html)时，在同一弹簧系统上逐渐增大步长，比较显式、半隐式和隐式欧拉法得到的振幅和相位。即使计算保持稳定，振动也可能过早消失。多个子系统耦合时，还可以[分别选择显式和隐式更新](#材料边界与耦合)。
 
-[任博](http://ren-bo.net/) （南开）
+#### 数学形式与模拟框架
 
-[黄劲](http://www.cad.zju.edu.cn/home/hj/index.xml) （浙大）
+| 如何表达一步运动 | 读论文时关注什么 |
+| --- | --- |
+| 位置约束 | 基于位置的动力学（PBD）通过修正位置满足约束。[XPBD](https://mmacklin.com/xpbd.pdf) 如何用柔度描述约束的软硬程度？ |
+| 局部投影与全局优化 | [投影动力学（PD）](https://www.physicsbasedanimation.com/2014/06/10/projective-dynamics-fusing-constraint-projections-for-fast-simulation/)如何让局部形变和整体运动协调？哪些量可以预计算？ |
+| 单边接触 | 可用互补条件表达间隙与法向接触力的关系。对比 [IPC](#碰撞接触与摩擦)，势垒函数与连续碰撞检测各自解决什么问题？ |
 
-[唐敏](https://min-tang.github.io/home/Data/contact-ch.html)（浙大）
+#### 数值求解与优化
 
-[高明](https://mingg13.github.io/) （米哈游）
+- **整体求解**　[投影牛顿法](https://phys-sim-book.github.io/simulation-with-optimization/projected-newton/summary.html)每轮求一个搜索方向。内部的[线性系统](https://phys-sim-book.github.io/special-topics/linear-system/linear_sys.html)若对称正定，可以用预条件共轭梯度法（PCG）求解。两层迭代各有自己的停止条件。
+- **分块求解**　[顶点分块下降法（VBD，2024）](https://ankachan.github.io/Projects/VertexBlockDescent/index.html) 每次更新一个顶点的自由度。[AVBD（2025）](https://graphics.cs.utah.edu/research/projects/avbd/) 引入增广拉格朗日方法处理硬约束。
 
-[朱博](https://faculty.cc.gatech.edu/~bozhu/)（GaTech）
+#### 降阶、自适应与可扩展计算
 
-[何小伟](http://peridynamics.com/index.html)（中科院）
+[模型降阶](https://viterbi-web.usc.edu/~jbarbic/femdefo/barbic-courseNotes-modelReduction.pdf)用少量基函数描述主要形变。自适应方法把更多自由度分配给褶皱或接触区。[多层 Schwarz 预条件器](https://www.physicsbasedanimation.com/2022/06/08/a-gpu-based-multilevel-additive-schwarz-preconditioner-for-cloth-and-deformable-body-simulation/)则保留原方程，通过结合局部和粗层求解减少迭代次数。
 
-[刘利斌](http://libliu.info/)（北大）《[GAMES105：计算机角色动画基础](https://games-105.github.io/)》课程
+#### 计算架构与实现
 
-[刘晓培](https://faculty.sist.shanghaitech.edu.cn/faculty/liuxp/index_ch.htm)（上科大）
+把同一个算法搬到 GPU 上，要考虑哪些单元能同时更新、哪些写入会冲突，以及是否需要显式组装稀疏矩阵。可以从 [GAMES401](https://games-cn.org/games401/) 的并行实现入手，再看 [SymX](https://vci.rwth-aachen.de/publication/0596/) 如何将能量表达式转成计算代码。
 
-[李一飞](https://people.csail.mit.edu/liyifei/)（MIT）
+#### 可微模拟
 
-[David Baraff](http://www.cs.cmu.edu/~baraff/)；[Andrew Witkin](https://www.cs.cmu.edu/afs/cs.cmu.edu/user/aw/www/index.html) （CMU, Pixar）两位上古大神，宗师级人物
+在[裙摆设计](#控制设计与反问题)中，优化器需要知道材料参数变化一点，裙摆角度会改变多少。[DiffPD](https://diffpd.csail.mit.edu/) 利用投影动力学的结构计算梯度，[DiffTaichi](https://yuanming.taichi.graphics/publication/2020-difftaichi/) 展示如何对模拟程序自动求导。只用物理模型和梯度优化就可以处理这类反问题。
 
-[Demetri Terzopoulos](http://web.cs.ucla.edu/~dt/)（UCLA）
+### D 数据驱动与学习型模拟
 
-[Eitan Grinspun](https://www.dgp.toronto.edu/~eitan/)（University of Toronto）几何、物理等
+**模拟器的哪一步交给了学习算法？** 同样是布料动画，有的工作从纱线的变形中学习面料的力学响应，有的工作保留原有的材料模型，学习怎样更快地求解。
 
-[Ladislav Kavan](https://www.cs.utah.edu/~ladislav/)（University of Utah, Facebook）柔性体、数值方法等
+| 学习对象 | 在模拟器里的作用 | 代表工作 |
+| --- | --- | --- |
+| 材料模型 | 从纱线级模拟提取整块布料的力学响应 | [纱线级布料的神经辅助均质化（2024）](https://wanghmin.github.io/publication/feng-2024-nah/) |
+| 运动预测 | 用回归森林预测流体粒子的加速度 | [数据驱动流体模拟（2015）](https://cgl.ethz.ch/publications/papers/paperJeo15a.php) |
+| 状态表示与降阶 | 学习一组描述物体变形的基，再在低维空间中做弹性模拟 | [Simplicits（2024）](https://research.nvidia.com/publication/2024-07_simplicits-mesh-free-geometry-agnostic-elastic-simulation) |
+| 流场表示与混合求解 | 用神经场表示速度，用蒙特卡洛方法求解压力 | [Neural Monte Carlo Fluid Simulation（2024）](https://pranav-jain.github.io/projects/nmcfs/index.html) |
+| 迭代求解 | 学习每次迭代的顶点更新，逐步降低隐式欧拉的增量势 | [NeDO（2026，作者公开稿）](https://zhoujingyu.com/nedo/) |
 
-[Robert Bridson](https://www.cs.ubc.ca/~rbridson/)（UBC, Autodesk）流体等，《Fluid Simulation for Computer Graphics》作者
+比较这些方法时，除了看单帧效果，还要看长时间运行的误差、对新材料和新边界条件的适应性，以及计入数据生成和训练后的总成本。
 
-[Joseph Teran](https://math.ucdavis.edu/~jteran/)（UC Davis）
+### 近期研究进展
 
-[Markus Gross](https://cgl.ethz.ch/people/grossm/) （ETH Zurich）
+以下选读围绕 2024–2026 年的几组工作展开。每组都可以回到研究地图，看看同一问题还有哪些解法。
 
-[Jos Stam](https://www.josstam.com/)（Nvidia）Semi-Lagrangian提出者，《The Art of Fluid Animation》作者
+| 研究问题 | 对照阅读 |
+| --- | --- |
+| [布料褶皱](#a-物理系统与现象)需要多少自由度？ | 对照[渐进式布料模拟](#刚度规模与计算效率)与 [B 样条有限元](https://simulation-intelligence.github.io/BS-Cloth/)，比较逐步细化网格和提高单元近似阶数对细节的影响。 |
+| [密集接触](#碰撞接触与摩擦)时怎样减少迭代？ | 从 IPC 读到[无势垒接触方法](https://simulation-intelligence.github.io/barrier-free/)，关注非穿透约束的处理方式如何影响每一步的求解难度。 |
+| [材料点法](#空间离散与数值框架)的开销来自哪里？ | [Mixed MPM](https://research.nvidia.com/labs/prl/mixed_mpm/) 比较速度与应力的不同离散组合。[MPM Lite](https://mpmlite.github.io/) 在背景网格的固定位置做数值积分，减少求解阶段对粒子数量的依赖。 |
+| [流体细节](#输运精度与视觉细节)如何保留？ | 对照流映射与 [Gaussian Fluids](https://xjr01.github.io/GaussianFluids/)。前者追踪流体微团的运动，后者用高斯函数的加权和表示连续速度场。 |
 
-[Jan Bender](https://animation.rwth-aachen.de/person/1/)（RWTH Aachen University）SPH，柔性体等
+按会议浏览 Christopher Batty 整理的 2026 年物理动画论文选目 · [Eurographics](https://www.physicsbasedanimation.com/2026/05/29/eurographics-2026/) · [SIGGRAPH](https://www.physicsbasedanimation.com/2026/05/29/siggraph-2026/) · [SCA](https://www.physicsbasedanimation.com/2026/07/01/sca-2026/) · [SIGGRAPH Asia](https://www.physicsbasedanimation.com/2026/09/08/siggraph-asia-2026/)
 
-[Matthias Müller](https://matthias-research.github.io/pages/) ； [Miles Macklin](http://blog.mmacklin.com/) （NVIDIA）PBD
+## 资源索引
 
-[Dinesh K. Pai](https://sensorimotor.cs.ubc.ca/pai/) （UBC）
+[课程与综述](#课程与综述) · [代码与工具](#代码与工具) · [学术社区](#学术社区)
 
-[Paul G. Kry](https://www.cs.mcgill.ca/~kry/) （McGill University）[Sheldon Andrews](http://profs.etsmtl.ca/sandrews/) （École de technologie supérieure） 刚体、接触摩擦等
+### 课程与综述
 
-[Jernej Barbic](https://viterbi-web.usc.edu/~jbarbic/)（USC）
+| 想查的内容 | 推荐入口 |
+| --- | --- |
+| 中文课程 | [GAMES103 · 基于物理的计算机动画入门](https://games-cn.org/games103/) · [GAMES201 · 高级物理引擎实战指南](https://games-cn.org/games201/) · [GAMES401 · PeriDyno 物理仿真编程与实践](https://games-cn.org/games401/) |
+| 系统教材与讲义 | [An Introduction to Physics-Based Animation](https://cal.cs.umbc.edu/Courses/PhysicsBasedAnimation/) · [Physics-Based Simulation](https://phys-sim-book.github.io/) · [共轭梯度法讲义](https://www.cs.cmu.edu/~quake-papers/painless-conjugate-gradient.pdf) |
+| 按课次找论文 | [Stanford CS 348C](https://graphics.stanford.edu/courses/cs348c/) · [CMU 15-769](https://www.cs.cmu.edu/~15769-f23/) · [Cornell CS 5643](https://www.cs.cornell.edu/courses/cs5643/2015sp/) |
+| 专题综述与教程 | [刚体](https://animation.rwth-aachen.de/publication/0525/) · [有限元](https://viterbi-web.usc.edu/~jbarbic/femdefo/) · [接触与摩擦](https://siggraphcontact.github.io/) · [流体](https://link.springer.com/article/10.1007/s41095-023-0368-y) · [多物理场耦合](https://multi.physics-simulation.org/) |
 
-[David I.W. Levin](http://142.93.146.228/researchdb/#aboutme) （University of Toronto）
+### 代码与工具
 
-[Doug L. James](http://graphics.stanford.edu/~djames/)（Stanford）
+| 用途 | 项目 |
+| --- | --- |
+| 对照论文阅读模拟器实现 | [PositionBasedDynamics](https://github.com/InteractiveComputerGraphics/PositionBasedDynamics) · [SPlisHSPlasH](https://github.com/InteractiveComputerGraphics/SPlisHSPlasH) · [Stark](https://github.com/InteractiveComputerGraphics/stark) |
+| 在应用里接入物理引擎 | [Box2D](https://box2d.org/) · [Bullet](https://github.com/bulletphysics/bullet3) |
+| 编写并行计算程序 | [Taichi](https://www.taichi-lang.org/) · [NVIDIA Warp](https://nvidia.github.io/warp/) |
+| 处理网格与稀疏体数据 | [libigl](https://libigl.github.io/) · [OpenVDB](https://www.openvdb.org/) |
+| 实现矩阵运算与稀疏求解 | [Eigen](https://libeigen.gitlab.io/) · [SuiteSparse](https://github.com/DrTimothyAldenDavis/SuiteSparse) |
+| 搭建场景、制作动画与特效 | [Blender](https://www.blender.org/) · [Houdini](https://www.sidefx.com/products/houdini/) |
 
-[Theodore Kim](https://www.tkim.graphics/)（Yale）
+想了解论文代码能否顺利运行，可以查阅 [Code Replicability in Computer Graphics](https://replicability.graphics/) 对部分 SIGGRAPH 论文的编译与运行记录。
 
-[Matthias Teschner](https://cg.informatik.uni-freiburg.de/teschner.htm)（University of Freiburg）
+### 学术社区
 
-[Eftychios Sifakis](https://pages.cs.wisc.edu/~sifakis/)（UW-Madison）
+#### 研究者与团队
 
-[Kenny Erleben](https://iphys.wordpress.com/)（University of Copenhagen）《[Physics-Based Animation](https://iphys.wordpress.com/2020/01/12/free-textbook-physics-based-animation/)》作者
+- **固体、布料与接触**　[王华民](https://wanghmin.github.io/) · [李旻辰](https://www.cs.cmu.edu/~minchenl/) · [Utah Graphics Lab](https://graphics.cs.utah.edu/)
+- **流体、颗粒与连续介质**　[蒋陈凡夫](https://www.math.ucla.edu/~cffjiang/) · [Christopher Batty](https://cs.uwaterloo.ca/~c2batty/) · [ISTA Visual Computing](https://visualcomputing.ist.ac.at/)
+- **物理动画与声音**　[Doug James](https://graphics.stanford.edu/~djames/) · [Stanford Computer Graphics Laboratory](https://graphics.stanford.edu/)
 
-[Jeff Trinkle](https://engineering.lehigh.edu/faculty/jeffrey-c-trinkle) （Lehigh University）刚体，机器人
+#### 跟踪论文、课程与综述
 
-[Doyub Kim](https://doyub.com/)《Fluid Engine Development》作者
+- **按主题浏览**　[Physics-Based Animation](https://www.physicsbasedanimation.com/) 汇集物理动画论文。[GAMES](https://games-cn.org/) 提供中文课程和学术报告。
+- **按会议查找**　从 [SIGGRAPH 与 SIGGRAPH Asia](https://www.siggraph.org/siggraph-events/conferences/)、[SCA](https://computeranimation.org/) 和 [Eurographics](https://www.eg.org/wp/eg-events/eurographics-annual-conference/) 入手。查往届论文和项目页可以用 [Ke-Sen Huang 的图形学论文索引](https://kesen.realtimerendering.com/)。
+- **按出版物跟进**　关注 ACM Transactions on Graphics（TOG）、[Computer Graphics Forum（CGF）](https://onlinelibrary.wiley.com/journal/14678659) 和 Proceedings of the ACM on Computer Graphics and Interactive Techniques（PACMCGIT）。进入新方向时，优先找 Eurographics 的专题综述（STAR）和 SIGGRAPH 的课程讲义。
 
-[Roy Featherstone](http://royfeatherstone.org/) （Italian Institute of Technology）刚体，机器人
+## 参与贡献
 
-[C. Karen Liu](https://ckllab.stanford.edu/) （Stanford）机器人，强化学习
+欢迎通过 [Issue](https://github.com/Housz/awesome-simulation/issues) 或 Pull Request 补充资源、修正链接。推荐论文时，请附上原文或项目页，并用一句话说明它解决了什么模拟问题。有公开代码、数据或演示也欢迎一起附上。
 
-[Xue Bin (Jason) Peng](https://xbpeng.github.io/) （Simon Fraser University）机器人，强化学习
+本仓库以图形学社区的物理模拟研究为主。来自计算力学、机器人学和机器学习的工作，优先收录可直接用于图形学模拟的模型、算法和实现。跨主题的论文按主要贡献归类，其他位置可引用对应章节。
 
-[Shinjiro Sueda](https://people.engr.tamu.edu/sueda/index.html) （Texas A&M University）机器人、弹性体
-
-
-[@禹鹏](https://www.zhihu.com/people/87feef9df8867f554d7e3b05ef36fe2e) 大佬整理的[物理仿真谱系](https://naotu.baidu.com/file/eb1a5ebf45eac4eb4c783aae20bf662e?token=6333ba7d098d633c)
-
-未完待续......
-
-**研究团队**
-
-[Stanford Computer Graphics Laboratory](https://graphics.stanford.edu/)（Stanford）
-
-[Dynamic Graphics Project](https://www.dgp.toronto.edu/) （University of Toronto）
-
-[Computer Graphics University of California - Berkeley](http://graphics.berkeley.edu/) （Berkeley）
-
-[Computational Sciences Group](http://www.computationalsciences.org/)（KAUST）
-
-[Carnegie Mellon Graphics Lab](http://graphics.cs.cmu.edu/)（CMU）
-
-[Pixar Research](https://graphics.pixar.com/)（Pixar）
-
-## 3 资源集合
-
-【中文图形学交流平台】[计算机图形学与混合现实研讨会 – GAMES: Graphics And Mixed Environment Seminar (games-cn.org)](http://games-cn.org/)
-
-【中科大《计算机图形学前沿》暑期课程】[官网](http://staff.ustc.edu.cn/~lgliu/Courses/SummerSchool/USTC-summer-school.html)[Bilibili](https://space.bilibili.com/1598639097)
-
-【物理仿真论文集合】[Physics-Based Animation (physicsbasedanimation.com)](http://www.physicsbasedanimation.com/)
-
-【图形学论文集合】[Resource for Computer Graphics - Ke-Sen Huang&#39;s Home Page (realtimerendering.com)](http://kesen.realtimerendering.com/)
-
-【SIGGRAPH Courses等资源】 [https://blog.selfshadow.com/](https://blog.selfshadow.com/)
-
-【物理仿真论文集合】[Computer Graphics and Simulation Research Results](https://iphys.wordpress.com/)
-
-【物理仿真代码 SPH PBD等】[Home (interactive-graphics.de)](https://interactive-graphics.de/)
-
-【知乎专栏】 [GraphiCon图形控](https://zhuanlan.zhihu.com/graphicon) - 知乎 (zhihu.com)
-
-未完待续......
-
-## 4 入门文献
-
-【Siggraph '97 Course notes】[Physically Based Modeling (cmu.edu)](http://www.cs.cmu.edu/~baraff/sigcourse/index.html)
-
-【经典物理模拟入门书】[Physics-Based Animation](https://iphys.files.wordpress.com/2020/01/erleben.ea05.pdf) (2005)
-
-【物理模拟入门书】[Foundations of Physically Based Modeling and Animation](https://www.amazon.com/Foundations-Physically-Based-Modeling-Animation/dp/1482234602) (2017)
-
-中文版：[《基于物理的建模与动画》](https://book.douban.com/subject/35287308/) 目录：[白如冰](https://zhuanlan.zhihu.com/p/342390945)
-
-【计算机动画入门书】[Computer Animation: Algorithms and Techniques](https://www.amazon.com/Computer-Animation-Algorithms-Rick-Parent-ebook/dp/B0094DY2XU) (2012) 中文版：[计算机动画算法与技术](https://book.douban.com/subject/30369027/)
-
-【Physics-Based Simulation】[phys-sim-book.github.io](https://phys-sim-book.github.io/)，by Minchen Li & Chenfanfu Jiang
-
-【流体入门书】
-
-* [Fluid Engine Development](https://www.routledge.com/Fluid-Engine-Development/Kim/p/book/9781498719926)，作者：[Doyub Kim](https://doyub.com/) ，配套流体模拟库：[Fluid Engine Dev](https://github.com/doyubkim/fluid-engine-dev)
-.中文版[《流体动画引擎开发：理论与实践》译者：杨丰](https://zhuanlan.zhihu.com/p/697111404)
-
-* [Fluid Simulation for Computer Graphics](https://www.routledge.com/Fluid-Simulation-for-Computer-Graphics/Bridson/p/book/9781482232837)，作者：[Robert Bridson](https://www.cs.ubc.ca/~rbridson/).
-
-* [The Art of Fluid Animation](https://www.josstam.com/publications)作者：[Jos Stam](https://www.josstam.com/).中文版[《流体动画的计算艺术》](https://book.douban.com/subject/30269335/).
-
-【布料】[Cloth Simulation for Computer Graphics](https://www.morganclaypool.com/toc/vcp/9/1)
-
-【质点弹簧、有限元、PBD、刚体】[Real Time Physics Class Notes](https://matthias-research.github.io/pages/publications/realtimeCoursenotes.pdf)
-
-【一个游戏开发大神写的教程】[Video Game Physics Tutorial](https://www.toptal.com/game/video-game-physics-part-i-an-introduction-to-rigid-body-dynamics)
-
-【SIGGRAPH Courses, 2018 软体仿真实时并行求解】[Parallel iterative solvers for real-time elastic deformations](http://www.cse.chalmers.se/~marcof/publication/sa2018course/)Marco Fratarcangeli, Huamin Wang, Yin Yang
-
-【SIGGRAPH Courses, 2020 软体】[Dynamic Deformables: Implementation and Production Practicalities](http://www.tkim.graphics/DYNAMIC_DEFORMABLES/)Theodore Kim, David Eberle
-
-GAMES103 课程王华民老师推荐的文献：
-
-【刚体】Witkin and Baraff. 2001. Physically Based Modeling – Rigid Body Dynamics. SIGGRAPH Courses.
-
-【Shape Matching】Muller et al. 2005. Meshless Deformations Based on Shape Matching. TOG (SIGGRAPH).
-
-【隐式积分的先驱】Baraff and Witkin. 1998. Large Step in Cloth Simulation. SIGGRAPH.
-
-【布料】Bridson et al. 2003. Simulation of Clothing with Folds and Wrinkles. SCA.
-
-【布料】Bergou et al. 2006. A Quadratic Bending Model for Inextensible Surfaces. SCA.
-
-【PBD改进】Muller. 2008. Hierarchical Position Based Dynamics. VRIPHYS.
-
-【PD】Bouaziz et al. 2014. Projective Dynamics: Fusing Constraint Projections for Fast Simulation. TOG (SIGGRAPH).
-
-【约束】Tournier et al. 2015. Stable Constrained Dynamics. TOG (SIGGRAPH).
-
-[UBC CPSC 533d Animation Physics 课程推荐文献列表](https://www.cs.ubc.ca/~rbridson/courses/533d-winter-2005/reading.html)
-
-[游戏开发者的书单](https://github.com/Asuka109/GameProgramBooks)
-
-未完待续......
-
-## 5 Topics & Methods
-
-**刚体（Rigid Body）**
-
-[Interactive Simulation of Rigid Body Dynamics in Computer Graphics](http://diglib.eg.org/bitstream/handle/10.2312/conf.EG2012.stars.095-134/095-134.pdf?sequence=1&isAllowed=y)
-
-[Featherstone: Rigid Body Dynamics Algorithms](https://link.springer.com/book/10.1007/978-1-4899-7560-7)
-
-[Sheldon Andrews &amp; Kenny Erleben SIGGRAPH&#39;21 Course: Contact and Friction Simulation for Computer Graphics](https://siggraphcontact.github.io/) Siggraph2021课程，介绍接触与摩擦.包括：接触和摩擦的理论、算法，线性互补问题（LCP）等.
-
-**Position Based Dynamics** 
-
-[A Survey on Position-Based Simulation Methods in Computer Graphics](http://citeseerx.ist.psu.edu/viewdoc/download?doi=10.1.1.491.1850&rep=rep1&type=pdf)
-
-**MPM**
-
-[The Material Point Method for Simulating Continuum Materials](https://www.math.ucla.edu/~cffjiang/research/mpmcourse/mpmcourse.pdf)
-
-**FEM**
-
-[FEM Simulation of 3D Deformable Solids: A practitioner&#39;s guide to theory, discretization and model reduction](http://www.femdefo.org/)
-
-**能量优化视角**（Fast Mass-Spring, Projective Dynamics, Quasi-Newton, ADMM ......）
-
-[2019年（第八届）中国科学技术大学《计算机图形学前沿》暑期课程 P5 刘天添](https://www.bilibili.com/video/BV1hM4y1L7VY?p=5)
-
-**流体（Fluid）**
-
-
-
-**SPH**
-
-【Eurographics Tutorial, 2019】[Smoothed Particle Hydrodynamics Techniques for the Physics Based Simulation of Fluids and Solids](https://interactivecomputergraphics.github.io/SPH-Tutorial/)Dan Koschier, Jan Bender, Barbara Solenthaler, Matthias Teschner  包括：SPH理论基础、近邻搜索、不可压缩性、边界处理、多相流体、粘度、涡度、SPlisHSPlasH开源库、可变形固体、刚体、数据驱动技术.
-
-**中科大暑期课程计算机图形学前沿进展 物理模拟相关讲座**
-
-官网：[计算机图形学前沿进展](http://staff.ustc.edu.cn/~renjiec/SummerSchool_2022/index.html)    视频：[哔哩哔哩](https://space.bilibili.com/1598639097/)
-
-2014【许威威】[快速弹性形变物理仿真技术](https://www.bilibili.com/video/BV1gf4y1G7CZ?p=5&vd_source=69468ebad779e1a70aa2d793ae97c2f0)
-
-2016【黄劲】[弹性模拟中的线性化与降维](https://www.bilibili.com/video/BV1m44y1k7L4?p=10&vd_source=69468ebad779e1a70aa2d793ae97c2f0)
-
-2017【Paul Kry】[Physics Based Computer Animation Fundamentals](https://www.bilibili.com/video/BV1364y1v7Rv?p=38&vd_source=69468ebad779e1a70aa2d793ae97c2f0)
-
-2018【张举勇】[几何优化与物理模拟中的数值优化算法](https://www.bilibili.com/video/BV1DL4y1e7N2?p=7&vd_source=69468ebad779e1a70aa2d793ae97c2f0)
-
-2019【刘天添】[Towards Real-time Simulation of Deformable Objects](https://www.bilibili.com/video/BV1hM4y1L7VY?p=5&vd_source=69468ebad779e1a70aa2d793ae97c2f0)
-
-2021【任博】[使用拉格朗日粒子方法的图形学多流体模拟](https://www.bilibili.com/video/BV1Kf4y157WW?p=8&vd_source=69468ebad779e1a70aa2d793ae97c2f0)
-
-2021【刘晓培】[高性能可视流体计算及其应用](https://www.bilibili.com/video/BV1Kf4y157WW?p=9&vd_source=69468ebad779e1a70aa2d793ae97c2f0)
-
-2021【王华民】[Real-Time Cloth Simulation on GPUs](https://www.bilibili.com/video/BV1Kf4y157WW?p=10&vd_source=69468ebad779e1a70aa2d793ae97c2f0)
-
-2021【匡冶, 刘剑成】[太极编程语言与可微物理模拟](https://www.bilibili.com/video/BV1Kf4y157WW?p=21&vd_source=69468ebad779e1a70aa2d793ae97c2f0)
-
-未完待续......
-
-## 6 代码与工具
-
-[Code Replicability in Computer Graphics](https://replicability.graphics/)：搜集SIGGRAPH/TOG论文的代码
-
-[NumericalProjectsCollections](https://github.com/clatterrr/NumericalProjectsCollections)： [@胡虎互护呼](https://www.zhihu.com/people/81508c1d5969bb797f8e3f9c94acf68b) 大佬整理的图形学领域开源代码
-
-**开源引擎/代码库：**
-
-Taichi：[Taichi Graphics](https://taichi.graphics/) 太极图形编程语言 [@太极图形](https://www.zhihu.com/people/458c690a3722fd38ffd3d3dcadcf8b13)
-
-ZENO：[ZENO](https://github.com/zenustech/zeno)：泽森ZENO开源引擎 [@张心欣](https://www.zhihu.com/people/9d0cd62f9071c2b003b2ef7b017fb7f5)
-
-libigl：[https://libigl.github.io/](https://libigl.github.io/) 面向研究者的轻量的几何处理库
-
-Box2D：[http://www.box2d.org/](http://www.box2d.org/) 经典2D物理引擎
-
-OED：[Open Dynamics Engine](http://ode.org/) 经典刚体模拟库
-
-Bullet/pyBullet：[Bullet engine](https://pybullet.org/wordpress/) 3D物理引擎，支持刚体、柔体等，支持C++，python接口
-
-DART：[DART: Dynamic Animation and Robotics Toolkit](https://dartsim.github.io/index.html) 机器人仿真、强化学习
-
-PhysX：[PhysX](https://developer.nvidia.com/gameworks-physx-overview)[FleX](https://developer.nvidia.com/flex) 英伟达游戏引擎，已开源
-
-ARCSim：[ARCSim: Adaptive Refining and Coarsening Simulator](http://graphics.berkeley.edu/resources/ARCSim/index.html) 布料
-
-OpenCloth：[https://github.com/mmmovania/opencloth](https://github.com/mmmovania/opencloth) 布料
-
-Pinocchio：[Pinocchio](https://github.com/stack-of-tasks/pinocchio) 机器人仿真
-
-MuJoCo：[mujoco.org](https://mujoco.org/) 机器人仿真，广义坐标，被DeepMind收购后开源
-
-ReactPhysics3d：[www.reactphysics3d.com](https://www.reactphysics3d.com/) 刚体
-
-Simbody：[simtk.org/projects/simbody/](https://simtk.org/projects/simbody/) 多体动力学、生物力学
-
-Chrono：[https://projectchrono.org/](https://projectchrono.org/) 多体动力学、有限元、车辆
-
-IPC：[https://github.com/ipc-sim/IPC](https://github.com/ipc-sim/IPC)  Incremental Potential Contact
-
-RigidBodyDynamics.jl：[https://github.com/JuliaRobotics/RigidBodyDynamics.jl](https://github.com/JuliaRobotics/RigidBodyDynamics.jl) Julia语言的刚体动力学库
-
-RBDL：[https://github.com/rbdl/rbdl](https://github.com/rbdl/rbdl) 刚体动力学，实现了Featherstone教材内容
-
-GEAR：[https://github.com/junggon/gear](https://github.com/junggon/gear) 基于李群/旋量理论的多体动力学库
-
-PBD：[InteractiveComputerGraphics / PositionBasedDynamics](https://github.com/InteractiveComputerGraphics/PositionBasedDynamics)
-
-SPH：[InteractiveComputerGraphics/SPlisHSPlasH](https://github.com/InteractiveComputerGraphics/SPlisHSPlasH)
-
-Fluid Engine Dev：[Fluid Engine Dev](https://github.com/doyubkim/fluid-engine-dev)：流体模拟库，有配套教材
-
-PhysBAM：[http://physbam.stanford.edu/](http://physbam.stanford.edu/) 一个包罗万象的物理模拟库，包括：刚体、变形体、流体、布料、流固耦合、人体、破碎、火焰、烟雾、头发、肌肉等
-
-mantaflow：[An extensible framework for fluid simulation](http://mantaflow.com/index.html) 流体
-
-Vega：[VEGA FEM LIBRARY](http://barbic.usc.edu/vega/) 有限元
-
-NVIDIA Warp: [NVIDIA Warp](https://nvidia.github.io/warp/) 英伟达开源python图形计算库，作者Miles Macklin
-
-[http://david.li/](http://david.li/) ：一个Web3d环境下的物理效果集合库
-
-SimpleSimulationEngine： [github.com/ProkopHapala/SimpleSimulationEngine](https://github.com/ProkopHapala/SimpleSimulationEngine) 模拟、数值、C++/python/web接口
-
-刚体动力学库搜集：[Survey of Multibody Dynamics Software (rpi.edu)](http://www.cs.rpi.edu/~trink/sim_packages.html)
-
-Matrix Calculus：[http://www.matrixcalculus.org/](http://www.matrixcalculus.org/) 在线矩阵计算
-
-**商业软件：**
-
-Houdini：[https://www.sidefx.com/](https://www.sidefx.com/)
-
-Blender：[https://www.blender.org/](https://www.blender.org/) 开源、免费
-
-MAYA：[https://www.autodesk.com/products/maya/](https://www.autodesk.com/products/maya/)
-
-Unity：[https://unity.com/](https://unity.com/)
-
-Unreal Engine：[https://www.unrealengine.com/](https://www.unrealengine.com/)
-
-**求解器：**
-
-Eigen：[eigen.tuxfamily.org](https://eigen.tuxfamily.org/index.php?title=Main_Page) 线性代数库，稠密/稀疏线性系统解算，纯C++头文件实现
-
-Intel MKL：[Intel® oneAPI Math Kernel Library](https://www.intel.com/content/www/us/en/developer/tools/oneapi/onemkl.html) 英特尔的数学核心函数库
-
-PARDISO：[https://www.pardiso-project.org/](https://www.pardiso-project.org/) 大规模稀疏线性系统求解，提供C/C++, Julia, Fortran, Matlab接口
-
-SuiteSparse：[https://people.engr.tamu.edu/davis/suitesparse.html](https://people.engr.tamu.edu/davis/suitesparse.html) 大规模稀疏线性系统求解
-
-未完待续......
-
-## 7 Conferences & Journals
-
-### Conferences
-| 简称 | 全称 | CCF分类 |
-| :--- | :--- | :---: |
-| SIGGRAPH / SIGGRAPH ASIA | [ACM Special Interest Group on Computer Graphics](https://www.siggraph.org/) | A |
-| Eurographics | [Annual Conference of the European Association for Computer Graphics](https://www.eg.org/wp/) | B |
-| PG | [Pacific Conference onComputer Graphics and Applications](https://pg2022.org/) | B |
-| SCA | [ACM SIGGRAPH/Eurographics Symposium on Computer Animation](https://computeranimation.org/) | B |
-| I3D | [ACM SIGGRAPH Symposium on Interactive 3D Graphics and Games](http://i3dsymposium.github.io/) | B |
-| MIG | [The ACM SIGGRAPH Conference on Motion, Interaction and Games](https://mig2021.inria.fr/submission/) | - |
-| IEEE VR | [IEEE Conference on Virtual Reality and 3D User Interfaces](https://ieeevr.org/) | A |
-
-<br/> 
-
-### Journals
-
-| 简称 | 全称 | IF | CCF分类 | 中科院分区 | JCR分区 |
-| :--- | :--- | :---: | :---: | :---: | :---: |
-| TOG | [ACM Transactions on Graphics](https://dl.acm.org/journal/tog) | 9.5 | A | 1区 | Q1 |
-| TVCG | [IEEE Transactions on Visualization and Computer Graphics](https://www.computer.org/csdl/journal/tg) | 5.2 | A | 2区 | Q1 |
-| CGF | [Computer Graphics Forum](https://onlinelibrary.wiley.com/journal/14678659) | 2.7 | B | 4区 | Q2 |
-| C&G | [Computers & Graphics](https://www.journals.elsevier.com/computers-and-graphics) | 2.5 | C | 3区 | Q2 |
-| TVC | [The Visual Computer](https://www.springer.com/journal/371) | 3.0 | C | 3区 | Q2 |
-| CAVW | [Computer Animation and Virtual Worlds](https://onlinelibrary.wiley.com/journal/1546427x) | 1.5 | C | 4区 | Q3 |
-| GM| [Graphical Models](http://www.elsevier.com/locate/gmod) | 1.5 | C | 3区 | Q3|
-| IEEE CG&A | [IEEE Computer Applications and Graphics](https://www.computer.org/csdl/magazine/cg) | 2.0 | C | 4区 | Q3 |
-| CVMJ | [Computational Visual Media](https://www.springer.com/journal/41095/) |	12.9 | C | 2区 | Q1 |
-| PACMCGIT | [Proceedings of the ACM on Computer Graphics and Interactive Techniques](https://dl.acm.org/journal/pacmcgit) | 2.3 | - | - | Q3 |
-
-感谢 [@Xayah](https://www.zhihu.com/people/f85784fe67a5105f265aed3a791f2c8d)[@胡虎互护呼](https://www.zhihu.com/people/81508c1d5969bb797f8e3f9c94acf68b) 的补充！
-感谢 [@Minchen Li](https://www.zhihu.com/people/9f3ee58deeb19551bd92d9591e4503d7)老师的补充！
+感谢 [@Xayah](https://www.zhihu.com/people/f85784fe67a5105f265aed3a791f2c8d)、[@胡虎互护呼](https://www.zhihu.com/people/81508c1d5969bb797f8e3f9c94acf68b) 和 [@Minchen Li](https://www.zhihu.com/people/9f3ee58deeb19551bd92d9591e4503d7) 对本仓库的补充。
