@@ -72,6 +72,7 @@
 | 蒙特卡洛 | Rioux-Lavoie 等（2022）· [A Monte Carlo Method for Fluid Simulation](https://cs.uwaterloo.ca/~thachisu/mcfluid.pdf) | 随机采样估计不可压缩流的投影与扩散 |
 | 连续基函数 | Xing 等（2025）· [Gaussian Fluids](https://xjr01.github.io/GaussianFluids/) | 高斯基函数表示速度场，优化更新基函数参数 |
 | 贴体离散 | Zhang、Ren（2026）· [Fast VEM Fluid Simulation](https://arxiv.org/abs/2607.17725) | 贴体多边形或多面体网格、虚单元与几何多重网格 |
+| 动理学通量重构 | Xu、Zhang、Liu（2026）· [Kinetic Predicted-Moment Flux Reconstruction for High-Order High-Performance Fluid Simulation](https://kpm-fr.zike.graphics/) | 以预测矩构造高阶通量，减少动理学流体模拟所需的存储 |
 
 **相关研究者**　[Fernando de Goes](people.md#p-de-goes-fernando) · [Toshiya Hachisuka](people.md#p-hachisuka-toshiya) · [Christopher Batty](people.md#p-batty-christopher) · [Mengyu Chu](people.md#p-chu-mengyu)
 
@@ -96,7 +97,7 @@
 
 **专题**　[核离散](sph.md#粒子离散的适用范围) · [压力求解](sph.md#压力与不可压缩性) · [固壁与评测](sph.md#边界与评测) · [PBD 与 XPBD](integration.md#pbd-与-xpbd)
 
-**相关研究者**　[Matthias Müller-Fischer](people.md#p-muller-matthias) · [Matthias Teschner](people.md#p-teschner-matthias) · [Barbara Solenthaler](people.md#p-solenthaler-barbara) · [Jan Bender](people.md#p-bender-jan) · [Dan Koschier](people.md#p-koschier-dan) · [Miles Macklin](people.md#p-macklin-miles) · [Rene Winchenbach](people.md#p-winchenbach-rene)
+**相关研究者**　[Matthias Müller-Fischer](people.md#p-muller-matthias) · [Matthias Teschner](people.md#p-teschner-matthias) · [Barbara Solenthaler](people.md#p-solenthaler-barbara) · [Jan Bender](people.md#p-bender-jan) · [Dan Koschier](people.md#p-koschier-dan) · [Miles Macklin](people.md#p-macklin-miles) · [Rene Winchenbach](people.md#p-winchenbach-rene) · [Markus Ihmsen](people.md#p-ihmsen-markus)
 
 ### 粒子与网格传递
 
@@ -120,7 +121,7 @@
 | 窄带模拟 | Ferstl 等（2016）· [Narrow Band FLIP](https://doi.org/10.1111/cgf.12825 "Narrow Band FLIP for Liquid Simulations") | 近液面采用 FLIP，内部采用欧拉输运 |
 | 高阶传递 | Fu 等（2017）· [A Polynomial Particle-In-Cell Method](https://www.math.ucdavis.edu/~jteran/papers/FGGJT17.pdf) | 扩展粒子上的局部速度基 |
 | 冲量传递 | Sancho 等（2024）· [Impulse Particle-In-Cell（IPIC）](https://doi.org/10.1111/cgf.15022 "The Impulse Particle‐In‐Cell Method") | 在 APIC 传递中引入冲量变量与涡结构输运 |
-| 时空离散 | Braun 等（2026）· [Spatiotemporal FLIP](https://ge.in.tum.de/publications/spatiotemporal-flip/) | 时空传递与大步长自由表面、两相流模拟 |
+| 时空离散 | Braun 等（2026）· [Spatiotemporal FLIP for Fast Free-Surface and Two-Phase Simulation with Very Large Time Steps](https://ge.in.tum.de/publications/spatiotemporal-flip/) | 时空传递与大步长自由表面、两相流模拟 |
 
 **专题**　[粒子到网格（P2G）与网格更新](mpm.md#基本结构) · [传递与材料误差](mpm.md#传递与材料误差) · [交互演示](https://matthias-research.github.io/pages/tenMinutePhysics/18-flip.html)
 
@@ -285,7 +286,7 @@
 
 **关联**　[界面追踪](coupling.md#界面追踪) · [拓扑修改](coupling.md#拓扑修改) · [液面重建](#液面重建) · [多相流与混溶](#多相流与混溶)
 
-**相关研究者**　[Ryoichi Ando](people.md#p-ando-ryoichi) · [Christopher Batty](people.md#p-batty-christopher) · [Zhehao Li](people.md#p-li-zhehao) · [Chris Wojtan](people.md#p-wojtan-chris) · [Takashi Kanai](people.md#p-kanai-takashi) · [Ron Fedkiw](people.md#p-fedkiw-ron)
+**相关研究者**　[Ryoichi Ando](people.md#p-ando-ryoichi) · [Christopher Batty](people.md#p-batty-christopher) · [Zhehao Li](people.md#p-li-zhehao) · [Chris Wojtan](people.md#p-wojtan-chris) · [Takashi Kanai](people.md#p-kanai-takashi) · [Ron Fedkiw](people.md#p-fedkiw-ron) · [Stanley Osher](people.md#p-osher-stanley) · [James A. Sethian](people.md#p-sethian-james)
 
 ### 液面重建
 
@@ -311,6 +312,7 @@
 | 强表面力 | Hyde 等（2020）· [Liquids with Large Surface Energy](https://dabh.io/papers/implicit_mpm_surface_tension.pdf "An implicit updated lagrangian formulation for liquids with large surface energy") | 隐式更新表面能主导的液体运动 |
 | 三相接触线 | Ruan 等（2021）· [Solid-Fluid Interaction with Surface-Tension-Dominant Contact](https://cfcs.pku.edu.cn/baoquan/docs/2021-08/20210801195259756621.pdf) | 固体、液体与空气交汇处的界面力和耦合 |
 | 接触角与梯度 | Chen 等（2021）· [Implicit MPM for Surface Tension](https://doi.org/10.1145/3450626.3459874 "A momentum-conserving implicit material point method for surface tension with contact angles and spatial gradients") | 接触角、空间变化的表面张力与动量守恒 |
+| 非局部变分法 | Liu 等（2026）· [A Nonlocal Monolithic Variational Framework for Free Surface Flows](https://s2026.conference-schedule.org/presentation/?id=papers_1171&sess=sess108) | 在粒子优化中联立不可压缩性、黏性与表面张力 |
 
 **关联**　[多相流与表面张力](coupling.md#多相流与表面张力) · [细丝、薄片与液膜](#细丝薄片与液膜) · [材料点法与流体](#材料点法与流体)
 
@@ -330,7 +332,7 @@
 | 封闭气腔 | Goldade 等（2020）· [Constraint Bubbles and Affine Regions](https://doi.org/10.1145/3386569.3392455 "Constraint bubbles and affine regions: reduced fluid models for efficient immersed bubbles and flexible spatial coarsening") | 体积约束气泡与局部仿射速度降阶 |
 | 白水 | Wretborn 等（2022）· [Guided Bubbles and Wet Foam](https://doi.org/10.1145/3528223.3530059 "Guided bubbles and wet foam for realistic whitewater simulation") | 离散气泡与稀疏网格双向耦合，生成湿泡沫 |
 
-**关联**　[气泡声与辐射](sound.md#从运动到声信号) · [细丝、薄片与液膜](#细丝薄片与液膜) · [破碎波与跨尺度水体](#破碎波与跨尺度水体)
+**关联**　[气泡声与辐射](sound.md#气泡声学) · [细丝、薄片与液膜](#细丝薄片与液膜) · [破碎波与跨尺度水体](#破碎波与跨尺度水体)
 
 **相关研究者**　[Doyub Kim](people.md#p-kim-doyub) · [Timothy Langlois](people.md#p-langlois-timothy) · [Doug L. James](people.md#p-james-doug) · [Changxi Zheng](people.md#p-zheng-changxi)
 
@@ -437,6 +439,7 @@
 | 多组分相场 | Li 等（2024）· [Kinetic Simulation of Turbulent Multifluid Flows](https://www.geometry.caltech.edu/pubs/LWD24.pdf) | 混溶、部分混溶与不混溶流动的统一相场表示 |
 | 自适应气液界面 | Braun 等（2025）· [Adaptive Phase-Field-FLIP](https://ge.in.tum.de/publications/very-large-scale-two-phase-flip/ "Adaptive Phase-Field-FLIP for Very Large Scale Two-Phase Fluid Simulation") | 相场与 FLIP 结合，在大规模两相流中自适应分配分辨率 |
 | 分层相与分散相 | Wretborn 等（2026）· [A Unified Multi-Scale Method for Simulating Two-Phase Immiscible Flows](https://alexey.stomakhin.com/research/unifluids.html) | 共享网格上的双流体方程与材料点相分数，连接可分辨界面和亚网格分散相 |
+| 两相气体动理学格式 | Wu、Bai、Liu（2026）· [An Extended Full GKS Formulation for High-Efficiency and Low-Memory Two-Phase Flow Simulation](https://faculty.sist.shanghaitech.edu.cn/faculty/liuxp/projects/gks-two-phase/gks-two-phase.html) | 用扩展气体动理学格式处理两相流的界面输运与内存开销 |
 
 **关联**　[多相流与界面力](coupling.md#多相流与表面张力) · [SPH 压力与不可压缩性](sph.md#压力与不可压缩性) · [气泡、泡沫与白水](#气泡泡沫与白水)
 
@@ -468,7 +471,7 @@
 | 构象张量 | Barreiro 等（2017）· [Conformation Constraints](https://doi.org/10.1145/3130800.3130854 "Conformation constraints for efficient viscoelastic fluid simulation") | 以构象约束处理黏弹性流体的应力演化 |
 | 降维非牛顿流 | Zhu 等（2015）· [Codimensional Non-Newtonian Fluids](https://doi.org/10.1145/2766981) | 在单纯复形上离散丝状、片状非牛顿流动 |
 
-**关联**　[黏性 SPH](sph.md#黏性边界与耦合) · [应力与本构](models.md#运动与材料) · [细丝、薄片与液膜](#细丝薄片与液膜)
+**关联**　[黏性 SPH](sph.md#黏性与涡量) · [应力与本构](models.md#运动与材料) · [细丝、薄片与液膜](#细丝薄片与液膜)
 
 **相关研究者**　[Mridul Aanjaneya](people.md#p-aanjaneya-mridul) · [Adam Bargteil](people.md#p-bargteil-adam) · [Christopher Batty](people.md#p-batty-christopher) · [何小伟 Xiaowei He](people.md#p-he-xiaowei) · [李胜 Sheng Li（Li Sheng）](people.md#p-li-sheng) · [Afonso Paiva](people.md#p-paiva-afonso) · [Tetsuya Takahashi](people.md#p-takahashi-tetsuya) · [Etienne Vouga](people.md#p-vouga-etienne) · [Egor Larionov](people.md#p-larionov-egor)
 
@@ -492,6 +495,7 @@
 | 自由液膜 | Ishida 等（2020）· [A Model for Soap Film Dynamics with Evolving Thickness](https://doi.org/10.1145/3386569.3392405) | 耦合膜面运动和膜厚变化 |
 | 表面活性剂 | Huang 等（2020）· [Chemomechanical Simulation of Soap Film Flow on Spherical Bubbles](https://doi.org/10.1145/3386569.3392094) | 球面泡膜上的化学输运与表面张力变化 |
 | 粒子液膜 | Wang 等（2021）· [Thin-Film Smoothed Particle Hydrodynamics Fluid](https://doi.org/10.1145/3450626.3459864) | 用粒子同时表示膜面形变与切向流动 |
+| 水彩薄膜 | Herson 等（2026）· [Dripping Thin Films for Real-time Digital Painting](https://doi.org/10.1111/cgf.70416) | 在重参数化薄膜模型中模拟颜料流动与滴落 |
 
 **关联**　[杆与毛发](cloth.md#杆与毛发) · [薄壳](cloth.md#布料与薄壳) · [表面张力与润湿](#表面张力与润湿) · [气泡、泡沫与白水](#气泡泡沫与白水)
 
@@ -505,6 +509,7 @@
 | 算子表示 | Azencot 等（2014）· [Functional Fluids on Surfaces](https://ddg.num.math.uni-goettingen.de/pdf/ff-surf.pdf) | 用作用于标量函数的微分算子表示切向量场 |
 | 球面流动 | Hill、Henderson（2016）· [Efficient Fluid Simulation on the Surface of a Sphere](https://doi.org/10.1145/2879177) | 球面上的速度输运与不可压缩条件 |
 | 拓扑自由度 | Abt 等（2026）· [Adaptive Fluid Cohomology on Surfaces](https://arxiv.org/abs/2607.12001) | 自适应时空离散与非单连通曲面上的调和分量 |
+| 曲面点涡 | Veerkhare、Yin、Chern（2026）· [Divisor Dynamics for Surface Fluid Simulation](https://rudresh.net/publications/divisor-dynamics/) | 联合演化点涡与调和分量，在任意拓扑曲面上模拟涡旋 |
 
 **相关研究者**　[Mirela Ben-Chen](people.md#p-ben-chen-mirela) · [Yizhou Yu](people.md#p-yu-yizhou) · [Max Wardetzky](people.md#p-wardetzky-max) · [Albert Chern](people.md#p-chern-albert)
 
@@ -618,10 +623,13 @@
 | 神经算子 | Li 等（2021）· [Fourier Neural Operator](https://openreview.net/forum?id=c8P9NQVtmnO) | 频域核参数化与 Navier–Stokes 解算子学习 |
 | 粒子上采样 | Roy 等（2021）· [Neural UpFlow](https://doi.org/10.1145/3480147 "Neural UpFlow: A Scene Flow Learning Approach to Increase the Apparent Resolution of Particle-Based Liquids") | 学习场景流，提高粒子液体动画的表观分辨率 |
 | 神经场与投影 | Jain 等（2024）· [Neural Monte Carlo Fluid Simulation](https://pranav-jain.github.io/projects/nmcfs/index.html) | 神经速度场、几何边界与蒙特卡洛流体求解 |
+| 视频细节合成 | Chen 等（2026）· [Fluid Composer: Fluid Detail Composition and Rendering Using Video Diffusion Models](https://doi.org/10.1111/cgf.70300) | 以粗流动生成控制视频，条件扩散模型合成流体细节与外观 |
+
+**团队**　[AI4Science · Caltech](people.md#g-caltech-ai)
 
 **关联**　[状态表示与演化](learning.md#状态表示与演化) · [混合求解](learning.md#混合求解) · [模型评估](learning.md#模型评估) · [数据与基准](#数据与基准)
 
-**相关研究者**　[Kiwon Um](people.md#p-um-kiwon) · [Mengyu Chu](people.md#p-chu-mengyu) · [Nils Thuerey](people.md#p-thuerey-nils) · [Toshiya Hachisuka](people.md#p-hachisuka-toshiya)
+**相关研究者**　[Kiwon Um](people.md#p-um-kiwon) · [Mengyu Chu](people.md#p-chu-mengyu) · [Nils Thuerey](people.md#p-thuerey-nils) · [Toshiya Hachisuka](people.md#p-hachisuka-toshiya) · [Anima Anandkumar](people.md#p-anandkumar-anima) · [Zongyi Li](people.md#p-li-zongyi) · [Alvaro Sanchez-Gonzalez](people.md#p-sanchez-gonzalez-alvaro) · [Benjamin Ummenhofer](people.md#p-ummenhofer-benjamin)
 
 ## 计算规模与验证
 
@@ -639,6 +647,7 @@
 | 异步时间步 | Koike 等（2020）· [Asynchronous Eulerian Liquid Simulation](https://doi.org/10.1111/cgf.13907) | 不同网格区域按局部时间步更新 |
 | 液面自适应 | Ando、Batty（2020）· [A Practical Octree Liquid Simulator](https://doi.org/10.1145/3386569.3392460 "A practical octree liquid simulator with adaptive surface resolution") | 按液面细节控制局部网格分辨率 |
 | 粒子存储 | Winchenbach、Kolb（2020）· [Multi-Level Memory Structures for SPH](https://doi.org/10.1111/cgf.14090 "Multi‐Level Memory Structures for Simulating and Rendering Smoothed Particle Hydrodynamics") | 多分辨率粒子的存储、邻域搜索与绘制 |
+| 自适应高单元 | Narita、Kanai（2026）· [Adaptive Optical Layers: Efficient Tall Cell Grids for Liquid Simulation](https://doi.org/10.1111/cgf.70357) | 随液面动态调整细网格层厚度，远离界面处使用纵向合并单元 |
 
 **专题**　[稀疏求解与预条件](solvers.md#线性系统与预条件) · [域分解](solvers.md#多层求解与域分解) · [并行架构](solvers.md#计算架构) · [工具](software.md#线性代数与并行工具)
 
