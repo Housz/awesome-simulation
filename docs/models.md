@@ -19,7 +19,7 @@
 | 刚体与关节 | 牛顿–欧拉方程、惯性和关节运动子空间 | [刚体与多体](rigid.md) |
 | 连续固体 | 形变梯度、守恒律、应力与储能函数 | [三维固体教程](https://viterbi-web.usc.edu/~jbarbic/femdefo/)、[可变形固体](solids.md#可变形固体断裂与切割) |
 | 薄结构 | 从体积材料约化到中面、中线和截面方向 | [布料、薄壳、杆与毛发](cloth.md) |
-| 连续流体 | 质量守恒、动量输运、黏性、压力约束 | [网格流体教程](https://www.cs.ubc.ca/~rbridson/fluidsimulation/)、[液体、烟雾与火焰](fluids.md#液体烟雾与火焰) |
+| 连续流体 | 质量守恒、动量输运、黏性、压力约束 | [网格流体教程](https://www.cs.ubc.ca/~rbridson/fluidsimulation/)、[流体方程与表示](fluids.md#方程与表示) |
 
 弹性响应由当前形变决定。塑性需要记录不可恢复的历史状态。黏性与变形速率相关。准静态近似忽略惯性项，适用性取决于加载时标与系统固有时标。
 
@@ -61,7 +61,7 @@
 
 **实现**　[libigl](https://libigl.github.io/)提供网格与几何算子，[PolyFEM](https://github.com/polyfem/polyfem)提供有限元离散，[Jet](https://github.com/doyubkim/fluid-engine-dev)和[Mantaflow](https://github.com/thunil/mantaflow)可对照压力与输运流程。
 
-关联　[界面、边界与拓扑变化](coupling.md#界面边界与拓扑变化) · [有限元法（FEM）](solids.md#有限元法fem) · [光滑粒子流体动力学（SPH）](sph.md) · [材料点法（MPM）](mpm.md#材料点法mpm)
+关联　[压力投影与边界](fluids.md#压力投影与边界) · [界面、边界与拓扑变化](coupling.md#界面边界与拓扑变化) · [有限元法（FEM）](solids.md#有限元法fem) · [光滑粒子流体动力学（SPH）](sph.md) · [材料点法（MPM）](mpm.md#材料点法mpm)
 
 **相关研究者**　[Toshiya Hachisuka](people.md#p-hachisuka-toshiya) · [Byungmoon Kim](people.md#p-kim-byungmoon) · [Jarek Rossignac](people.md#p-rossignac-jarek) · [Andrew Selle](people.md#p-selle-andrew)
 

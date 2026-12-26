@@ -26,6 +26,8 @@
 
 ### 多相流与表面张力
 
+[多相流与混溶](fluids.md#多相流与混溶) · [表面张力与润湿](fluids.md#表面张力与润湿) · [气泡、泡沫与白水](fluids.md#气泡泡沫与白水)
+
 [水平集两相流](https://www.sciencedirect.com/science/article/pii/S0021999184711557)用隐式界面区分相域，[多液体相互作用](https://www.andyselle.com/papers/4/)处理多个液体区域，[多尺度两相流](https://alexey.stomakhin.com/research/unifluids.html)进一步区分可分辨界面和分散相。体积分数、显式界面和粒子标记对薄膜及破碎的分辨能力不同。
 
 [表面张力主导的流固接触](https://cfcs.pku.edu.cn/baoquan/docs/2021-08/20210801195259756621.pdf)研究固体、液体和空气的交汇线。[大表面能液体](https://dabh.io/papers/implicit_mpm_surface_tension.pdf)将表面能纳入隐式求解。静滴压力跳跃用于检查曲率与表面力平衡，悬浮物和液桥算例可检验润湿与动量交换。
@@ -44,7 +46,7 @@
 - [libWetHair](https://github.com/raymondyfei/libWetHair)与[libWetCloth](https://github.com/raymondyfei/libwetcloth)分别处理毛发和织物的液体相互作用。材料内的含液量、表面液膜与自由液体应共同计入质量平衡。
 - [Stark](https://github.com/InteractiveComputerGraphics/stark)提供基于能量的多物理场实现。相变算例需追踪相界面、温度和总焓，碰撞算例则需检查接触间距及机械功。
 
-关联　[界面、边界与拓扑变化](#界面边界与拓扑变化) · [时间积分与稳定性](integration.md#时间积分与稳定性) · [材料点法（MPM）](mpm.md#材料点法mpm) · [数值求解与优化](solvers.md#数值求解与优化)
+关联　[流固耦合](fluids.md#流固耦合) · [相变与热输运](fluids.md#相变与热输运) · [界面、边界与拓扑变化](#界面边界与拓扑变化) · [时间积分与稳定性](integration.md#时间积分与稳定性) · [材料点法（MPM）](mpm.md#材料点法mpm) · [数值求解与优化](solvers.md#数值求解与优化)
 
 ## 界面、边界与拓扑变化
 

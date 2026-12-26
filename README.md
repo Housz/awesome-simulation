@@ -8,7 +8,7 @@
 | --- | --- |
 | 学习与复现 | [学习指南](docs/guide.md) · [课程与讲座](docs/courses.md) |
 | 固体与结构 | [刚体与多体](docs/rigid.md) · [变形体与有限元](docs/solids.md) · [布料、薄壳、杆与毛发](docs/cloth.md) |
-| 流体与材料 | [流体动画与输运](docs/fluids.md) · [SPH](docs/sph.md) · [材料点法与颗粒材料](docs/mpm.md) · [多物理场耦合与界面](docs/coupling.md) |
+| 流体与材料 | [流体模拟与动画](docs/fluids.md) · [SPH](docs/sph.md) · [材料点法与颗粒材料](docs/mpm.md) · [多物理场耦合与界面](docs/coupling.md) |
 | 自然现象与动画 | [地形与植被](docs/terrain.md) · [物理声音](docs/sound.md) · [角色与生物运动](docs/characters.md) |
 | 建模与求解 | [建模、离散与验证](docs/models.md) · [时间积分与约束](docs/integration.md) · [数值求解与大规模计算](docs/solvers.md) |
 | 研究问题 | [碰撞、接触与摩擦](docs/contact.md) · [反问题与可微模拟](docs/inverse.md) · [数据驱动与学习型模拟](docs/learning.md) |
@@ -38,8 +38,8 @@
 | [断裂、撕裂与切割](docs/solids.md#断裂与切割) | 裂纹萌生、材料分离、新生界面 | [拓扑更新](docs/coupling.md#拓扑修改)、[碎片接触](docs/contact.md#碰撞检测与接触响应) |
 | [布料与薄壳](docs/cloth.md#布料与薄壳) | 面内拉伸、弯曲、褶皱与自接触 | [隐式积分](docs/integration.md#时间积分与稳定性)、[约束与投影](docs/integration.md#约束投影与优化框架)、[势垒接触](docs/contact.md#增量势接触ipc) |
 | [纱线](docs/cloth.md#纱线与织物)、[杆与毛发](docs/cloth.md#杆与毛发) | 弯扭、纤维摩擦与微观结构 | [摩擦](docs/contact.md#摩擦与验证)、[均质化](docs/learning.md#材料与本构)、[湿毛发](docs/coupling.md#多物理场耦合与相变) |
-| [液体与海浪](docs/fluids.md#自由表面与多尺度) | 不可压缩性、液面、飞溅、波传播 | [界面追踪](docs/coupling.md#界面追踪)、[SPH](docs/sph.md)、[粒子与网格传递](docs/fluids.md#粒子与网格传递) |
-| [烟、火与云](docs/fluids.md#烟雾与燃烧) | 对流、浮力、涡量、反应与热量 | [网格方法](docs/models.md#网格离散)、[流映射](docs/fluids.md#流映射flow-maps)、[涡旋方法](docs/fluids.md#涡旋与曲面流) |
+| [液体](docs/fluids.md#自由表面与多尺度)与[海浪](docs/fluids.md#海浪与浅水) | 不可压缩性、液面、飞溅、波传播 | [界面追踪](docs/coupling.md#界面追踪)、[SPH](docs/sph.md)、[粒子与网格传递](docs/fluids.md#粒子与网格传递) |
+| [烟、火](docs/fluids.md#烟雾与燃烧)与[云](docs/fluids.md#云与大气) | 对流、浮力、涡量、反应与热量 | [网格方法](docs/models.md#网格离散)、[流映射](docs/fluids.md#流映射flow-maps)、[涡旋方法](docs/fluids.md#涡旋与湍流) |
 | [沙、雪与颗粒](docs/mpm.md#沙雪与颗粒材料) | 颗粒摩擦、屈服、压实和流动 | [离散元与连续体](docs/mpm.md#尺度与本构)、[弹塑性 MPM](docs/mpm.md#材料点法mpm) |
 | [耦合、多相流与相变](docs/coupling.md#多物理场耦合与相变) | 界面相容、双向动量交换、潜热 | [通量与边界](docs/coupling.md#边界条件与交换)、[分区和整体求解](docs/coupling.md#计算组织) |
 | [地形与植被](docs/terrain.md) | 侵蚀沉积、淤积、分枝与风载 | [地貌演化](docs/terrain.md#地貌演化)、[生长模型](docs/terrain.md#生长与风致运动)、[杆系](docs/cloth.md) |
@@ -73,7 +73,7 @@
 
 - **弹性体碰撞**　[四面体有限元](docs/solids.md#有限元法fem)离散形变能，[后向欧拉](docs/integration.md#时间积分与稳定性)给出单步惯性项，[IPC](docs/contact.md#增量势接触ipc)引入接触势垒，[非线性求解器](docs/solvers.md#数值求解与优化)更新节点位置。
 - **积雪堆积**　[弹塑性模型](docs/mpm.md#沙雪与颗粒材料)描述压实，[材料点](docs/mpm.md#材料点法mpm)携带形变历史，[APIC](docs/fluids.md#粒子与网格传递)在粒子和背景网格之间传递运动信息。
-- **不可压缩液体**　[FLIP](docs/fluids.md#粒子与网格传递)传递速度增量，[液面表示](docs/coupling.md#界面边界与拓扑变化)确定流体域，[压力投影](docs/models.md#压力投影与输运)修正速度散度。三者的误差可以分别测量。
+- **[不可压缩液体](docs/fluids.md#压力投影与边界)**　[FLIP](docs/fluids.md#粒子与网格传递)传递速度增量，[液面表示](docs/coupling.md#界面边界与拓扑变化)确定流体域，[压力投影](docs/models.md#压力投影与输运)修正速度散度。三者的误差可以分别测量。
 
 ### 数据驱动与学习型模拟
 
@@ -81,7 +81,7 @@
 | --- | --- | --- |
 | [材料响应](docs/learning.md#材料与本构) | 织物实测拟合、细观到宏观的等效本构 | 新载荷路径、材料参数和尺度 |
 | [表示与动力学](docs/learning.md#状态表示与演化) | 潜空间、图网络、神经场、神经算子 | 长期滚动、分辨率变化与守恒误差 |
-| [数值求解环节](docs/learning.md#混合求解) | 压力近似、离散误差修正、学习迭代 | 相同误差下的耗时，失效时的残差 |
+| [数值求解环节](docs/learning.md#混合求解) | [压力近似](docs/fluids.md#学习型求解与细节生成)、离散误差修正、学习迭代 | 相同误差下的耗时，失效时的残差 |
 | [观测与决策](docs/learning.md#观测重建与控制) | 从视频恢复场量、学习角色控制策略 | 未见视角与工况、扰动恢复、动力学一致性 |
 
 ## 资源索引

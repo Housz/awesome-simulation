@@ -35,7 +35,9 @@
 | 可变形体 | [Physically Based Deformable Models in Computer Graphics](https://onlinelibrary.wiley.com/doi/10.1111/j.1467-8659.2006.01000.x) | [可变形固体、断裂与切割](solids.md#可变形固体断裂与切割) |
 | 切割与拓扑 | [A Survey of Physically Based Simulation of Cuts in Deformable Bodies](https://doi.org/10.1111/cgf.12528) | [界面、边界与拓扑变化](coupling.md#界面边界与拓扑变化) |
 | 位置模拟 | [A Survey on Position-Based Simulation Methods in Computer Graphics](https://www.animation.rwth-aachen.de/publication/0512/) | [约束、投影与优化框架](integration.md#约束投影与优化框架) |
-| 流体 | [Physics-Based Fluid Simulation in Computer Graphics](https://link.springer.com/article/10.1007/s41095-023-0368-y) | [液体、烟雾与火焰](fluids.md#液体烟雾与火焰) |
+| 流体 | [Physics-Based Fluid Simulation in Computer Graphics](https://link.springer.com/article/10.1007/s41095-023-0368-y) | [流体模拟与动画](fluids.md) |
+| 多流体 | [Visual Simulation of Multiple Fluids in Computer Graphics](https://cg.informatik.uni-freiburg.de/publications/2018_JCST_multipleFluids.pdf) | [多相流与混溶](fluids.md#多相流与混溶) |
+| 流体学习 | [Data-Driven Simulation in Fluids Animation](https://doi.org/10.1016/j.vrih.2021.02.002) | [学习型求解与细节生成](fluids.md#学习型求解与细节生成) |
 | SPH | [A Survey on SPH Methods in Computer Graphics](https://animation.rwth-aachen.de/publication/0577/) | [光滑粒子流体动力学（SPH）](sph.md) |
 | 耦合 | [Multiphysics Simulation Methods in Computer Graphics](https://multi.physics-simulation.org/) | [多物理场耦合与相变](coupling.md#多物理场耦合与相变) |
 | 物理角色动画 | [Interactive Character Animation Using Simulated Physics](https://onlinelibrary.wiley.com/doi/abs/10.1111/j.1467-8659.2012.03189.x) | [角色与生物运动](characters.md) |
@@ -45,7 +47,7 @@
 | 文献 | 主要问题 | 跨专题阅读 |
 | --- | --- | --- |
 | Ward 等 · [毛发造型、模拟与绘制综述](https://pubmed.ncbi.nlm.nih.gov/17218740/) | 单根纤维、发束、连续体与可见几何 | [杆与毛发](cloth.md#杆与毛发) |
-| [海洋模拟与渲染综述](https://diglib.eg.org/items/13496d23-2351-443a-bbc9-f07c1510b574) | 波谱、几何表示与流体近似 | [波浪与液面](fluids.md#自由表面与多尺度) |
+| [海洋模拟与渲染综述](https://diglib.eg.org/items/13496d23-2351-443a-bbc9-f07c1510b574) | 波谱、几何表示与流体近似 | [海浪与浅水](fluids.md#海浪与浅水) |
 | [数字地形建模综述](https://diglib.eg.org/items/47f03175-46e8-44e8-94ef-663bef354d1c) | 地貌形成、侵蚀与可控编辑 | [地形与植被](terrain.md) |
 | [Physically Based Sound for Computer Animation](https://graphics.stanford.edu/courses/sound/) | 振动、辐射与液体声 | [声音合成](sound.md) |
 | [接触与摩擦课程](https://siggraphcontact.github.io/) | 接触模型、求解器与应用 | [接触响应](contact.md#碰撞检测与接触响应) |

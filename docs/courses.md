@@ -81,7 +81,7 @@ Barbič 的 [USC CSCI 520（2022）](https://viterbi-web.usc.edu/~jbarbic/cs520-
 | 2018 | 张举勇 | [几何优化与物理模拟中的数值优化算法](https://www.bilibili.com/video/BV1DL4y1e7N2?p=7) | [数值优化](solvers.md#数值求解与优化) |
 | 2019 | 刘天添 | [Towards Real-time Simulation of Deformable Objects](https://www.bilibili.com/video/BV1hM4y1L7VY?p=5) | [投影与优化](integration.md#约束投影与优化框架) |
 | 2021 | 任博 | [使用拉格朗日粒子方法的图形学多流体模拟](https://www.bilibili.com/video/BV1Kf4y157WW?p=8) | [多相粒子流体](sph.md) |
-| 2021 | 刘晓培 | [高性能可视流体计算及其应用](https://www.bilibili.com/video/BV1Kf4y157WW?p=9) | [流体计算](fluids.md#液体烟雾与火焰) |
+| 2021 | 刘晓培 | [高性能可视流体计算及其应用](https://www.bilibili.com/video/BV1Kf4y157WW?p=9) | [自适应与并行计算](fluids.md#自适应与并行计算) |
 | 2021 | 王华民 | [Real-Time Cloth Simulation on GPUs](https://www.bilibili.com/video/BV1Kf4y157WW?p=10) | [布料](cloth.md) |
 | 2021 | 匡冶、刘剑成 | [太极编程语言与可微物理模拟](https://www.bilibili.com/video/BV1Kf4y157WW?p=21) | [可微模拟](inverse.md#可微模拟) |
 

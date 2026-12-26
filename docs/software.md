@@ -39,7 +39,7 @@
 | 映射输运 | [BiMocq²](https://github.com/ziyinq/Bimocq)、[Neural Flow Maps](https://github.com/yitongdeng-projects/neural_flow_maps_code)、[Particle Flow Maps](https://github.com/pfm-gatech/particle-flow-maps) | 对照速度历史、映射重建与涡量保持 |
 | 研究资料 | [PhysBAM 与 Stanford 论文资料](https://physbam.stanford.edu/) | 固体、流体、燃烧和耦合模拟的原始论文与算例 |
 
-关联　[粒子与网格传递](fluids.md#粒子与网格传递) · [光滑粒子流体动力学（SPH）](sph.md) · [材料点法（MPM）](mpm.md#材料点法mpm) · [流映射（Flow Maps）](fluids.md#流映射flow-maps)
+关联　[流体实现](fluids.md#开源实现) · [流体数据与基准](fluids.md#数据与基准) · [粒子与网格传递](fluids.md#粒子与网格传递) · [光滑粒子流体动力学（SPH）](sph.md) · [材料点法（MPM）](mpm.md#材料点法mpm) · [流映射（Flow Maps）](fluids.md#流映射flow-maps)
 
 ## 可微与学习型模拟
 

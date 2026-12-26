@@ -23,11 +23,11 @@ SPH 以紧支撑核和粒子体积近似局部场量。粒子密度可由邻域�
 | 方法 | 代表工作 | 控制量 |
 | --- | --- | --- |
 | 基础粒子流体 | Müller 等（2003）· [Particle-Based Fluid Simulation for Interactive Applications](https://matthias-research.github.io/pages/publications/sca03.pdf) | 由密度及状态关系计算压力，另处理黏性和表面作用 |
-| PCISPH | Solenthaler、Pajarola（2009）· [Predictive-Corrective Incompressible SPH](https://www.ifi.uzh.ch/dam/jcr%3Affffffff-daa5-74d6-0000-00005a4f5c99/pcisph.pdf) | 预测密度并迭代校正压力 |
+| PCISPH | Solenthaler、Pajarola（2009）· [Predictive-Corrective Incompressible SPH](https://doi.org/10.1145/1531326.1531346) | 预测密度并迭代校正压力 |
 | PBF | Macklin、Müller（2013）· [Position Based Fluids](https://blog.mmacklin.com/position-based-fluids/) | 将密度误差表达为位置约束 |
 | IISPH | Ihmsen 等（2014）· [Implicit Incompressible SPH](https://cg.informatik.uni-freiburg.de/publications/2013_TVCG_IISPH.pdf) | 通过压力对预测密度的影响构造隐式系统 |
 | DFSPH | Bender、Koschier（2015）· [Divergence-Free SPH](https://animation.rwth-aachen.de/publication/054/) | 分别控制密度误差与速度散度 |
-| 多相压力 | [Primal SPH Solver（2026）](https://publications.rwth-aachen.de/record/1040610) | 针对强耦合、高密度比多相流的求解 |
+| 多相压力 | [Primal SPH Solver（2026）](https://diglib.eg.org/items/48169c40-2d31-4fdb-95a0-613a825148f4) | 针对强耦合、高密度比多相流的求解 |
 
 [Implicit Velocity Projection（2026）](https://sa2026.conference-schedule.org/presentation/?id=papers_1432&sess=sess127)把速度投影视为固定点迭代并构造隐式更新。对照 DFSPH 或其他压力迭代时，应同时报告密度偏差、散度、单次迭代代价和可用时间步。
 
@@ -53,4 +53,4 @@ SPH 以紧支撑核和粒子体积近似局部场量。粒子密度可由邻域�
 
 [Eurographics 2019 教程](https://sph-tutorial.physics-simulation.org/) · [2022 年 SPH 综述](https://animation.rwth-aachen.de/publication/0577/) · [SPlisHSPlasH](https://github.com/InteractiveComputerGraphics/SPlisHSPlasH) · [交互式数值示例](https://interactivecomputergraphics.github.io/physics-simulation/)
 
-关联　[液体、烟雾与火焰](fluids.md#液体烟雾与火焰) · [界面、边界与拓扑变化](coupling.md#界面边界与拓扑变化) · [位置约束](integration.md#约束投影与优化框架) · [粒子与网格混合方法](fluids.md#粒子与网格传递)
+关联　[粒子流体与不可压缩性](fluids.md#粒子流体与不可压缩性) · [多相流与混溶](fluids.md#多相流与混溶) · [界面、边界与拓扑变化](coupling.md#界面边界与拓扑变化) · [位置约束](integration.md#约束投影与优化框架) · [粒子与网格混合方法](fluids.md#粒子与网格传递)

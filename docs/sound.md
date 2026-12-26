@@ -43,4 +43,4 @@
 
 [Physically Based Sound for Computer Animation](https://graphics.stanford.edu/courses/sound/) · [Stanford CS 448Z](https://graphics.stanford.edu/courses/cs448z/) · [Doug James 研究目录](https://graphics.stanford.edu/~djames/research/physics-based-sound/)
 
-关联　[碰撞检测与接触响应](contact.md#碰撞检测与接触响应) · [降阶、自适应与并行计算](solvers.md#降阶自适应与并行计算) · [液体、烟雾与火焰](fluids.md#液体烟雾与火焰) · [控制、设计与反问题](inverse.md#控制设计与反问题)
+关联　[碰撞检测与接触响应](contact.md#碰撞检测与接触响应) · [降阶、自适应与并行计算](solvers.md#降阶自适应与并行计算) · [气泡、泡沫与白水](fluids.md#气泡泡沫与白水) · [控制、设计与反问题](inverse.md#控制设计与反问题)

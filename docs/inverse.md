@@ -12,7 +12,7 @@
 | 任务 | 未知量与目标 | 代表研究 |
 | --- | --- | --- |
 | 动画控制 | 调整外力或源项，使指定时刻的密度场接近关键帧 | Treuille 等 · [Keyframe Control of Smoke Simulations（2003）](https://grail.cs.washington.edu/projects/smokeControl/) |
-| 复杂流体控制 | 从长时间序列的目标误差反推控制输入 | McNamara 等 · [Fluid Control Using the Adjoint Method（2004）](https://grail.cs.washington.edu/wp-content/uploads/2015/08/mcnamara-2004-fcu.pdf) |
+| [流体控制](fluids.md#运动控制与编辑) | 从长时间序列的目标误差反推控制输入 | McNamara 等 · [Fluid Control Using the Adjoint Method（2004）](https://grail.cs.washington.edu/wp-content/uploads/2015/08/mcnamara-2004-fcu.pdf) |
 | 材料辨识 | 用测量数据标定方向相关的拉伸与弯曲响应 | [织物测量与拟合](learning.md#材料与本构) |
 | 逆向设计 | 寻找使裙摆达到目标张角的布料参数 | [DiffCloth（2022）](https://people.csail.mit.edu/liyifei/publication/diffcloth/) |
 | 交互创作 | 将混合、输运与用户指定的局部操作结合 | [Mixwell（2026）](https://dougjam.github.io/mixwell-2026/)、[制作流程](https://www.disneyanimation.com/process/simulation/) |
@@ -84,4 +84,4 @@ $$
 
 实现　[DiffTaichi](https://github.com/taichi-dev/difftaichi) · [DiffPD](https://github.com/mit-gfx/diff_pd_public) · [PolyFEM](https://github.com/polyfem/polyfem)
 
-关联　[控制、设计与反问题](#控制设计与反问题) · [增量势接触（IPC）](contact.md#增量势接触ipc) · [数据驱动与学习型模拟](learning.md)
+关联　[可微流体与优化](fluids.md#可微流体与优化) · [控制、设计与反问题](#控制设计与反问题) · [增量势接触（IPC）](contact.md#增量势接触ipc) · [数据驱动与学习型模拟](learning.md)

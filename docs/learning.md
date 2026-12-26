@@ -46,7 +46,7 @@
 
 ## 混合求解
 
-- **压力投影**　Tompson 等 · [Accelerating Eulerian Fluid Simulation（2017）](https://proceedings.mlr.press/v70/tompson17a.html)用网络近似压力求解。投影后的速度散度与长期漂移是重要指标。
+- **[流体压力投影](fluids.md#学习型求解与细节生成)**　Tompson 等 · [Accelerating Eulerian Fluid Simulation（2017）](https://proceedings.mlr.press/v70/tompson17a.html)用网络近似压力求解。投影后的速度散度与长期漂移是重要指标。
 - **误差修正**　[Solver-in-the-Loop（2020）](https://arxiv.org/abs/2007.00016)在数值演化过程中引入学习修正，并使训练覆盖多步反馈。
 - **连续表示与数值算子**　[Neural Monte Carlo Fluid Simulation（2024）](https://pranav-jain.github.io/projects/nmcfs/index.html)结合神经速度场、显式边界条件和蒙特卡洛压力求解。
 - **迭代更新**　[NeDO（2026，预印本）](https://zhoujingyu.com/nedo/)在隐式欧拉增量势上学习迭代更新。比较对象包括[牛顿法与 VBD](solvers.md#数值求解与优化)。应在同一目标、同一时间预算下比较残差和穿透情况。
@@ -59,7 +59,7 @@
 
 ## 观测重建与控制
 
-[物理约束神经场](https://rachelcmy.github.io/pinf_smoke/data/paper.pdf)从图像恢复烟雾的时空表示，[神经本构](https://proceedings.mlr.press/v202/ma23a.html)由运动反推材料关系。观测误差可在训练视角和新视角分别计算，辨识出的物理模型还需要在新外力和边界条件下正向检验。
+[物理约束神经场](https://rachelcmy.github.io/pinf_smoke/data/paper.pdf)从图像[重建烟雾的时空表示](fluids.md#观测重建与参数辨识)，[神经本构](https://proceedings.mlr.press/v202/ma23a.html)由运动反推材料关系。观测误差可在训练视角和新视角分别计算，辨识出的物理模型还需要在新外力和边界条件下正向检验。
 
 [DeepMimic](https://www.cs.ubc.ca/~van/papers/2018-TOG-deepMimic/index.html)与[AMP](https://xbpeng.github.io/projects/AMP/)学习角色策略或动作先验，模拟器仍负责接触和状态更新。模型误差可通过换用不同时间步、求解容限和接触条件进行诊断。
 

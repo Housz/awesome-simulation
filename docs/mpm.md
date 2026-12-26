@@ -48,7 +48,7 @@
 
 Jiang 等 · [The Material Point Method for Simulating Continuum Materials](https://alexey.stomakhin.com/research/siggraph2016_mpm.pdf) 是 SIGGRAPH 2016 的系统课程。[中文短代码讲解](https://zhuanlan.zhihu.com/p/97700605)与[Taichi MPM](https://github.com/yuanming-hu/taichi_mpm)适合核对传递顺序。[Ziran](https://github.com/penn-graphics-research/ziran2019)与[Newton](https://github.com/newton-physics/newton)提供不同计算组织的研究实现。
 
-关联　[沙、雪与颗粒材料](#沙雪与颗粒材料) · [多物理场耦合与相变](coupling.md#多物理场耦合与相变) · [粒子与网格传递](fluids.md#粒子与网格传递) · [降阶、自适应与并行计算](solvers.md#降阶自适应与并行计算)
+关联　[材料点法与流体](fluids.md#材料点法与流体) · [沙、雪与颗粒材料](#沙雪与颗粒材料) · [多物理场耦合与相变](coupling.md#多物理场耦合与相变) · [粒子与网格传递](fluids.md#粒子与网格传递) · [降阶、自适应与并行计算](solvers.md#降阶自适应与并行计算)
 
 ## 沙、雪与颗粒材料
 
