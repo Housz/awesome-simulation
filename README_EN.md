@@ -1,260 +1,370 @@
-# Awesome Physics-Based Simulation / Animation
+# Awesome Simulation
 
-A curated list of courses, researchers, literature, code, and other resources for physics-based simulation and animation. Continuously updated, contributions are welcome!
+**Physics-based simulation and animation in computer graphics**
 
-[GitHub: github.com/Housz/awesome-simulation](https://github.com/Housz/awesome-simulation) 
+[Learning guide](#learning-guide) · [Research map](#research-map) · [Case studies](#case-studies) · [Resources](#resources) · [Researchers and groups](docs/en/people.md) · [简体中文](README.md)
 
-## 1 Courses
+| On this page | Topic guides |
+| --- | --- |
+| [Getting started](#learning-guide) | [Learning guide](docs/en/guide.md) · [Courses and lectures](docs/en/courses.md) |
+| [Rigid bodies](#rigid-and-articulated-bodies) · [Solids](#deformation-and-fracture) · [Thin structures](#cloth-and-slender-structures) | [Rigid and articulated bodies](docs/en/rigid.md) · [Deformable bodies and finite elements](docs/en/solids.md) · [Cloth, shells, rods and hair](docs/en/cloth.md) |
+| [Fluids](#liquids-and-gases) · [Grains](#sand-snow-and-grains) · [Particle methods](#particles-and-grids) | [Fluid simulation and animation](docs/en/fluids.md) · [Smoothed particle hydrodynamics (SPH)](docs/en/sph.md) · [Material point method (MPM) and granular media](docs/en/mpm.md) |
+| [Terrain](#terrain-and-vegetation) · [Sound](#sound-sources-and-propagation) · [Characters](#characters-and-biological-motion) | [Terrain and vegetation](docs/en/terrain.md) · [Physics-based sound](docs/en/sound.md) · [Characters and biological motion](docs/en/characters.md) |
+| [Contact](#collisions-and-friction) · [Coupling](#multiphysics-and-interfaces) · [Inverse problems](#inverse-problems-design-and-control) | [Collision, contact and friction](docs/en/contact.md) · [Multiphysics coupling and interfaces](docs/en/coupling.md) · [Inverse problems and differentiable simulation](docs/en/inverse.md) |
+| [Discretization](#modeling-and-spatial-discretization) · [Integration](#time-integration-and-constraints) · [Solvers](#linear-and-nonlinear-solvers) | [Modeling, discretization and validation](docs/en/models.md) · [Time integration and constraints](docs/en/integration.md) · [Numerical solvers and large-scale computing](docs/en/solvers.md) |
+| [Learned simulation](#data-driven-and-learned-simulation) · [Validation](#validation-and-performance) | [Data-driven and learned simulation](docs/en/learning.md) |
+| [Literature](#courses-and-literature) · [Tools](#software-and-data) · [By topic](#resources-by-topic) | [Books, surveys and literature search](docs/en/literature.md) · [Code, engines and tools](docs/en/software.md) · [Researchers and groups](docs/en/people.md) |
 
-**Computer Graphics Fundamentals:**
+## Learning guide
 
-- [Lingqi Yan] [GAMES101: Introduction to Modern Computer Graphics](https://sites.cs.ucsb.edu/~lingqi/teaching/games101.html) *(in Chinese)*
-- [Ligang Liu] [2020 USTC "Computer Graphics" Undergraduate Course](https://www.bilibili.com/video/BV1iT4y1o7oM) *(in Chinese)*
-- [OpenGL] [LearnOpenGL](https://learnopengl.com/) (Also available in [Chinese](https://learnopengl-cn.github.io/)) The best introductory tutorial for OpenGL.
+[Browser demos](docs/en/guide.md#quick-start) · [First program](docs/en/guide.md#first-program) · [Mathematics and mechanics](docs/en/guide.md#mathematics-and-mechanics) · [Discrete equations](docs/en/guide.md#common-structure-after-discretization) · [Learning paths](docs/en/guide.md#learning-paths-and-topics) · [From coursework to research](docs/en/guide.md#from-coursework-to-research)
 
-**Physics Simulation:**
+| Area | Courses and books | Controlled experiments |
+| --- | --- | --- |
+| Dynamics | Huamin Wang · [GAMES103](https://games-cn.org/games103/), Witkin and Baraff · [Physically Based Modeling](https://www.cs.cmu.edu/~baraff/sigcourse/index.html) | Vary spring stiffness and the [time step](docs/en/integration.md#stiffness-and-numerical-dissipation), then compare amplitude and phase errors |
+| Solids | Sifakis and Barbič · [3D FEM course](https://viterbi-web.usc.edu/~jbarbic/femdefo/), Li, Jiang et al. · [Physics-Based Simulation](https://phys-sim-book.github.io/) | Extend [element stress tests](docs/en/solids.md#from-continuum-models-to-discrete-computation) to [colliding elastic bodies](docs/en/contact.md#incremental-potential-contact-ipc) |
+| Fluids | Bridson and Müller-Fischer · [Lecture notes](https://www.cs.ubc.ca/~rbridson/fluidsimulation/), Bridson · [Fluid Simulation for Computer Graphics](https://www.routledge.com/Fluid-Simulation-for-Computer-Graphics-Second-Edition/Bridson/p/book/9781482232837) | Fix the grid and time step to compare dissipation in [PIC, FLIP and APIC](docs/en/fluids.md#particlegrid-transfers) methods |
+| Solvers | Shewchuk · [Conjugate gradients](https://www.cs.cmu.edu/~quake-papers/painless-conjugate-gradient.pdf), [Multilevel methods](docs/en/solvers.md#multilevel-solvers-and-domain-decomposition) | Use the same [residual tolerance](docs/en/solvers.md#convergence-and-stopping-criteria) to compare iteration counts, runtime and peak memory |
 
-- [Huamin Wang] [GAMES103: Introduction to Physics-Based Computer Animation](http://games-cn.org/games103/) *(in Chinese)* Covers math background, rigid bodies, mass-spring systems, constraints, collisions, soft bodies, FEM, and fluids. Very beginner-friendly. The four assignments (rigid body, cloth, soft body, fluid) use the Unity engine.
-- [Yuanming Hu] [GAMES201: Advanced Physics Engines 2020](http://games-cn.org/games201/) *(in Chinese)* High depth and breadth; challenging without a numerical computation background. Covers Lagrangian, Eulerian, hybrid Eulerian-Lagrangian views, and high-performance physics engines.
-- [Tiantian Liu] [Taichi Graphics Course](https://space.bilibili.com/1779922645?from=search&seid=3236551890279933972&spm_id_from=333.337.0.0) *(in Chinese)* A CG course using the Taichi programming language. Covers Taichi data structures, ray tracing, elastomers (FEM, time integration), and fluids.
-- [Xiaowei He] [GAMES401: PeriDyno Physics Simulation Programming and Practice (Updating)](https://www.bilibili.com/video/BV15M4y1U76M/) *(in Chinese)* Based on the PeriDyno engine. Covers GPU programming (CUDA), rigid body dynamics, SPH, peridynamics, and Vulkan basics.
-- [Minchen Li] [Physics-based Animation of Solids and Fluids](http://www.cs.cmu.edu/~15769-f23/) CMU physics simulation seminar. Covers optimization-based time integration, mass-spring systems, FEM, IPC, cloth, rigid bodies, reduced-order simulation, and fluids (Lagrangian, PIC/FLIP, MPM).
-- [Teacher Xiaopeng] [High-Performance Parallel Programming and Optimization Series](https://www.bilibili.com/video/BV1fa411r7zp/) *(in Chinese)* Covers CMake, modern C++, compiler optimization, TBB, memory access optimization, CUDA, and modern OpenGL.
-- [Xi Wang] [GAMES104: Modern Game Engines](https://www.bilibili.com/video/BV1oU4y1R7Km) *(in Chinese)* Lectures 10/11 cover physics systems in game engines; Lectures 8/9 cover animation techniques.
-- [Ladislav Kavan] [CIS563 Physics based Animation (2014)](https://www.youtube.com/watch?v=Q0D3tUViO6Y&list=PL_a9tY9IhJuM2dIVCH_ZC0Pn5871eDY7_&ab_channel=LadislavKavan) Very detailed mathematical derivations. Covers mass-spring, PBD, Shape Matching, PDE basics, FEM, Projective Dynamics, rigid bodies, etc. [CIS563 (2015)](https://www.youtube.com/watch?v=Zw81lwV65wk) adds fluids. [Supplementary content by Tiantian Liu](https://www.youtube.com/user/ltt1598/videos) *(in Chinese)*. [CS6660 (2017)](https://www.youtube.com/watch?v=sSKyQIxdhdA) adds Lagrangian/Hamiltonian mechanics perspectives.
-- [Eitan Grinspun] [Animation and CGI Motion](https://learning.edx.org/course/course-v1:ColumbiaX+CSMM.104x+1T2017/home) Highly beginner-friendly, detailed derivations. Covers ODE numerical integration, Lagrangian mechanics, collisions/contact, continuum mechanics, FEM, shells/cloth, fluids, etc.
-- [Matthias Müller] [Ten Minute Physics](https://matthias-research.github.io/pages/tenMinutePhysics/index.html) Features JavaScript implementations for easy hands-on practice. Covers PBD/XPBD, soft bodies, spatial hashing, cloth, GPU programming basics, Eulerian/hybrid fluids, etc.
-- [Adam Bargteil] [SIGGRAPH'19 Course: An Introduction to Physics-Based Animation](https://www.youtube.com/watch?v=b_WJ-HwalwU) Introduces basic concepts of physics simulation with accompanying notes.
-- [David I.W. Levin] [CSC417/CSC2549 Physics-Based Animation](https://github.com/dilevin/CSC417-physics-based-animation) | [YouTube](https://www.youtube.com/channel/UCIM0HrQVDcUYdrZvSwuUJgA/videos) | [Bilibili](https://www.bilibili.com/video/BV1GB4y1u72S) Covers Lagrangian mechanics, mass-spring systems, FEM, rigid bodies, and fluids.
-- [Doug L. James] [CS 5643: Physically Based Animation for Computer Graphics (2015)](https://www.cs.cornell.edu/courses/cs5643/2015sp/) A comprehensive course that lists classic papers for each topic. Other courses: [CS 448Z (2021)](http://graphics.stanford.edu/courses/cs448z/), [CS 248 (2022)](https://gfxcourses.stanford.edu/cs248/winter22), [CS 348C (2022)](http://graphics.stanford.edu/courses/cs348c/).
-- [Jernej Barbič] [CSCI 520 Computer Animation and Simulation](https://viterbi-web.usc.edu/~jbarbic/cs520-s22/)
-- [Jan Bender] [Physics Simulation in Visual Computing](https://interactivecomputergraphics.github.io/physics-simulation/)
+[Experiments by topic](docs/en/guide.md#experiments-by-topic) · [Programming and reproducing papers](docs/en/guide.md#programming-and-reproducing-papers) · [Benchmark scenes](docs/en/guide.md#benchmark-scenes) · [Diagnosing errors](docs/en/guide.md#diagnosing-errors) · [Reproduction log](docs/en/guide.md#reproduction-log)
 
-**Math & Numerical Foundations:**
+## Research map
 
-- **Matrix Computation:** [GAMES103 Math Basics](http://games-cn.org/games103/) *(in Chinese)*, [3Blue1Brown - Essence of Linear Algebra](https://www.youtube.com/playlist?list=PLZHQObOWTQDPD3MizzM2xVFitgF8hE_ab), [Matrix Calculus Tutorial](https://zhuanlan.zhihu.com/p/24709748) *(in Chinese)*, [Numerical Recipes](http://numerical.recipes/book/book.html), [Wiki: Matrix calculus](https://en.m.wikipedia.org/wiki/Matrix_calculus).
-- **Basic Numerical Analysis:** [Numerical Analysis 2020 Spring](https://www.bilibili.com/video/BV18741177td) by Yanan Zhang, Soochow University *(in Chinese)*. 
-- **Advanced Numerical Analysis:** [Numerical Analysis USTC](https://www.bilibili.com/video/BV1T4411D7x5) by Chi-Wang Shu, Brown University. An excellent numerical analysis course *(in Chinese)*.
-- **Basic Optimization:** [Optimization Theory and Methods](https://space.bilibili.com/507629580) by Xueting Cui, SUFE *(in Chinese)*. Reference texts include Stephen Boyd's *Convex Optimization* and Jorge Nocedal's *Numerical Optimization*.
-- **Advanced Optimization:** [Boyd's Stanford Course (Bilibili Mirror)](https://www.bilibili.com/video/BV1Pg4y187Ed) Taught by Stephen Boyd.
-- **Scientific Computing:** [EAS205 Applications of Scientific Computation (2014)](https://www.youtube.com/watch?v=Ikl1wnwIOmM&list=PL_a9tY9IhJuPDEDq97tq0uKXpsTZYBIXe&ab_channel=LadislavKavan) by Ladislav Kavan. Covers vector/matrix math, linear systems, group theory, SVD, etc.
-- **Books:** *Numerical Recipes*, *Matrix Computations*, *Scientific Computing: An Introductory Survey*, *Iterative methods for sparse linear systems*, *A multigrid tutorial*.
+| Browse by | Sections |
+| --- | --- |
+| [Physical systems and phenomena](#physical-systems-and-phenomena) | [Rigid bodies](#rigid-and-articulated-bodies) · [Deformation and fracture](#deformation-and-fracture) · [Cloth and slender structures](#cloth-and-slender-structures) · [Liquids and gases](#liquids-and-gases) · [Sand, snow and grains](#sand-snow-and-grains) · [Terrain and vegetation](#terrain-and-vegetation) · [Sound](#sound-sources-and-propagation) · [Characters and animals](#characters-and-biological-motion) |
+| [Cross-cutting problems](#cross-cutting-problems) | [Collisions and friction](#collisions-and-friction) · [Multiphysics and interfaces](#multiphysics-and-interfaces) · [Inverse problems, design and control](#inverse-problems-design-and-control) · [Differentiable simulation](#differentiable-simulation) · [Animation production and detail](#animation-production-and-detail) |
+| [Computational methods](#computational-methods) | [Modeling and spatial discretization](#modeling-and-spatial-discretization) · [Transport and pressure](#transport-and-pressure) · [Particles and grids](#particles-and-grids) · [Time integration and constraints](#time-integration-and-constraints) · [Linear and nonlinear solvers](#linear-and-nonlinear-solvers) · [Reduction and parallelism](#reduction-adaptivity-and-parallelism) |
+| [Data-driven and learned simulation](#data-driven-and-learned-simulation) | [Constitutive models and dynamics](#constitutive-models-and-dynamics) · [Hybrid solvers and control](#hybrid-solvers-and-control) · [Evaluating learned models](docs/en/learning.md#model-evaluation) |
+| [Case studies](#case-studies) | [Validation and performance](#validation-and-performance) · [Resources by topic](#resources-by-topic) · [Implementations and datasets](docs/en/software.md#implementations-and-experimental-data) |
 
-## 2 Researchers & Teams
+### Physical systems and phenomena
 
-**Researchers:**
-- [Yuanming Hu](https://yuanming.taichi.graphics/) (MIT, Taichi Graphics) | [Zhihu](https://www.zhihu.com/people/19787805e0d1f80fe5501ec60be84d6a) *(in Chinese)* | [Frozen in 99 lines of code](https://zhuanlan.zhihu.com/p/97700605) *(in Chinese)*
-- [Ligang Liu](http://staff.ustc.edu.cn/~lgliu/) (USTC)
-- [Tiantian Liu](https://tiantianliu.cn/) (UPenn, Taichi Graphics) | [Zhihu](https://www.zhihu.com/people/b71d9a706d0216654be0f16cfd0b2b5a) *(in Chinese)*
-- [Huamin Wang](https://web.cse.ohio-state.edu/~wang.3602/index.html) (Ohio State University, Style3D) | [Zhihu](https://www.zhihu.com/people/ca6e5cf45df33e1ca946aab6a5295ad2) *(in Chinese)*
-- [Chenfanfu Jiang](https://www.math.ucla.edu/~cffjiang/) (UCLA) | [Zhihu](https://www.zhihu.com/people/346d9a6d4914ba9d4f1fcf7b4e41e514) *(in Chinese)*
-- [Xinxin Zhang](https://zhxx1987.github.io/) (UBC, ZENO) | [Zhihu](https://www.zhihu.com/people/9d0cd62f9071c2b003b2ef7b017fb7f5) *(in Chinese)*
-- [Minchen Li](https://www.cs.cmu.edu/~minchenl/) (CMU) | [Zhihu](https://www.zhihu.com/people/9f3ee58deeb19551bd92d9591e4503d7) *(in Chinese)*
-- [Yun (Raymond) Fei](http://yunfei.work/) (Adobe) | [Zhihu](https://www.zhihu.com/people/ecf74d1b95762c56eebfe55935655e26) *(in Chinese)*
-- [Bo Ren](http://ren-bo.net/) (Nankai University)
-- [Jin Huang](http://www.cad.zju.edu.cn/home/hj/index.xml) (Zhejiang University)
-- [Min Tang](https://min-tang.github.io/home/Data/contact-ch.html) (Zhejiang University)
-- [Ming Gao](https://mingg13.github.io/) (miHoYo)
-- [Bo Zhu](https://faculty.cc.gatech.edu/~bozhu/) (GaTech)
-- [Xiaowei He](http://peridynamics.com/index.html) (CAS)
-- [Libin Liu](http://libliu.info/) (Peking University), Creator of [GAMES105: Computer Character Animation](https://games-105.github.io/) *(in Chinese)*
-- [Xiaopei Liu](https://faculty.sist.shanghaitech.edu.cn/faculty/liuxp/index_ch.htm) (ShanghaiTech University)
-- [Yifei Li](https://people.csail.mit.edu/liyifei/) (MIT)
-- [David Baraff](http://www.cs.cmu.edu/~baraff/) & [Andrew Witkin](https://www.cs.cmu.edu/afs/cs.cmu.edu/user/aw/www/index.html) (CMU, Pixar) — Pioneers of the field.
-- [Demetri Terzopoulos](http://web.cs.ucla.edu/~dt/) (UCLA)
-- [Eitan Grinspun](https://www.dgp.toronto.edu/~eitan/) (University of Toronto) Geometry, physics, etc.
-- [Ladislav Kavan](https://www.cs.utah.edu/~ladislav/) (University of Utah, Facebook) Soft bodies, numerical methods.
-- [Robert Bridson](https://www.cs.ubc.ca/~rbridson/) (UBC, Autodesk) Fluids. Author of *Fluid Simulation for Computer Graphics*.
-- [Joseph Teran](https://math.ucdavis.edu/~jteran/) (UC Davis)
-- [Markus Gross](https://cgl.ethz.ch/people/grossm/) (ETH Zurich)
-- [Jos Stam](https://www.josstam.com/) (Nvidia) Inventor of Semi-Lagrangian advection in CG. Author of *The Art of Fluid Animation*.
-- [Jan Bender](https://animation.rwth-aachen.de/person/1/) (RWTH Aachen University) SPH, soft bodies.
-- [Matthias Müller](https://matthias-research.github.io/pages/) & [Miles Macklin](http://blog.mmacklin.com/) (NVIDIA) Creators of PBD/XPBD.
-- [Dinesh K. Pai](https://sensorimotor.cs.ubc.ca/pai/) (UBC)
-- [Paul G. Kry](https://www.cs.mcgill.ca/~kry/) (McGill) & [Sheldon Andrews](http://profs.etsmtl.ca/sandrews/) (ÉTS) Rigid bodies, contact & friction.
-- [Jernej Barbic](https://viterbi-web.usc.edu/~jbarbic/) (USC)
-- [David I.W. Levin](http://142.93.146.228/researchdb/#aboutme) (University of Toronto)
-- [Doug L. James](http://graphics.stanford.edu/~djames/) (Stanford)
-- [Theodore Kim](https://www.tkim.graphics/) (Yale)
-- [Matthias Teschner](https://cg.informatik.uni-freiburg.de/teschner.htm) (University of Freiburg)
-- [Eftychios Sifakis](https://pages.cs.wisc.edu/~sifakis/) (UW-Madison)
-- [Kenny Erleben](https://iphys.wordpress.com/) (University of Copenhagen) Author of [Physics-Based Animation](https://iphys.wordpress.com/2020/01/12/free-textbook-physics-based-animation/).
-- [Jeff Trinkle](https://engineering.lehigh.edu/faculty/jeffrey-c-trinkle) (Lehigh University) Rigid bodies, robotics.
-- [Doyub Kim](https://doyub.com/) Author of *Fluid Engine Development*.
-- [Roy Featherstone](http://royfeatherstone.org/) (Italian Institute of Technology) Rigid bodies, robotics.
-- [C. Karen Liu](https://ckllab.stanford.edu/) (Stanford) Robotics, RL.
-- [Xue Bin (Jason) Peng](https://xbpeng.github.io/) (Simon Fraser University) Robotics, RL.
-- [Shinjiro Sueda](https://people.engr.tamu.edu/sueda/index.html) (Texas A&M) Robotics, elastomers.
-- [Physics Simulation Genealogy Tree](https://naotu.baidu.com/file/eb1a5ebf45eac4eb4c783aae20bf662e?token=6333ba7d098d633c) compiled by Yu Peng *(in Chinese)*.
+#### Rigid and articulated bodies
 
-*(To be continued...)*
+| [System and task](docs/en/rigid.md#problem-index) | Dynamics | Contact and control |
+| --- | --- | --- |
+| [Free rigid bodies](docs/en/rigid.md#models-and-algorithms) | [Center of mass and inertia](docs/en/rigid.md#mass-inertia-and-rotation) · [Orientation updates](docs/en/rigid.md#rotation-and-integration) · [Quaternions and Lie group integration](docs/en/rigid.md#geometric-integration-and-orientation-constraints) | [Impulse and restitution](docs/en/rigid.md#impact-and-restitution) · [Rotational collision detection](docs/en/contact.md#rigid-bodies-and-nonlinear-trajectories) |
+| [Joint dynamics](docs/en/rigid.md#multibody-representations) | [Generalized coordinates and joints](docs/en/rigid.md#coordinates-and-joints) · [RNEA, CRBA and ABA](docs/en/rigid.md#forward-and-inverse-dynamics) | [Loop closure and actuation](docs/en/rigid.md#closed-loops-joints-and-actuation) · [Skeletons and joint torques](docs/en/characters.md#skeletons-actuation-and-reactions) |
+| [Multibody contact](docs/en/rigid.md#articulated-dynamics-and-contact-solvers) | [Contact forces and time stepping](docs/en/rigid.md#contact-forces-and-complementarity-time-stepping) · [Stacking, sequential impulses and shock propagation](docs/en/rigid.md#stacking-and-iterative-solvers) | [Simultaneous impacts](docs/en/contact.md#simultaneous-impacts-and-dense-contact) · [Contact iterations](docs/en/solvers.md#contact-iterations) |
+| [Near-rigid bodies](docs/en/rigid.md#approximating-rigidity-and-coupling) | [Affine body dynamics (ABD)](docs/en/rigid.md#affine-bodies-and-local-deformation) · [Rigid IPC](docs/en/rigid.md#rotational-trajectories-and-nonpenetration) | [Fluids, magnetism and fracture](docs/en/rigid.md#fluids-fields-and-fracture) · [Local rigidification](docs/en/solids.md#rigidification-coarsening-and-homogenization) |
+| [Motion editing](docs/en/rigid.md#motion-editing-and-differentiable-dynamics) | [Trajectory editing and inverse search](docs/en/rigid.md#trajectory-editing-and-inverse-search) · [Recursive dynamics derivatives](docs/en/rigid.md#derivatives-of-dynamics) | [Contact planning and control](docs/en/inverse.md#rigid-body-and-character-control) · [Online planning](docs/en/characters.md#task-space-and-online-planning) |
 
-**Research Teams**
-- [Stanford Computer Graphics Laboratory](https://graphics.stanford.edu/)
-- [Dynamic Graphics Project](https://www.dgp.toronto.edu/) (University of Toronto)
-- [Computer Graphics UC Berkeley](http://graphics.berkeley.edu/)
-- [Computational Sciences Group](http://www.computationalsciences.org/) (KAUST)
-- [Carnegie Mellon Graphics Lab](http://graphics.cs.cmu.edu/)
-- [Pixar Research](https://graphics.pixar.com/)
+#### Deformation and fracture
 
-## 3 Resource Collections
+| [Problem](docs/en/solids.md#problem-index) | Models and algorithms | Related methods |
+| --- | --- | --- |
+| [Elastic bodies](docs/en/solids.md#deformable-solids-fracture-and-cutting) | [Mass–spring models and shape matching](docs/en/solids.md#deformation-models) · [Material models](docs/en/solids.md#choosing-materials-and-representations) | [Meshfree, Eulerian and boundary methods](docs/en/solids.md#meshfree-eulerian-and-boundary-methods) · [Solid SPH](docs/en/sph.md#elastic-solids-and-grains) |
+| [Finite elements (FEM)](docs/en/solids.md#finite-element-method-fem) | [Deformation gradients and internal forces](docs/en/solids.md#from-continuum-models-to-discrete-computation) · [Elements and quadrature](docs/en/solids.md#elements-and-numerical-integration) · [Volume meshes and embedding](docs/en/solids.md#volume-meshes-and-complex-boundaries) | [Volume elements](docs/en/models.md#volume-discretization-and-locking) · [Volume locking](docs/en/solids.md#near-incompressibility-and-locking) |
+| Large-strain elasticity | [Strain and stress](docs/en/models.md#strain-and-constitutive-laws) · [Corotation, StVK and stable Neo-Hookean models](docs/en/solids.md#selected-papers) · [Element inversion](docs/en/solids.md#from-continuum-models-to-discrete-computation) | [Energy curvature and Newton directions](docs/en/solvers.md#curvature-and-newton-directions) |
+| [Plasticity and actuation](docs/en/solids.md#history-dependent-materials-and-coupling) | [Viscoelasticity and plastic flow](docs/en/solids.md#viscoelasticity-plasticity-and-flow) · [Active materials and fluid–structure interaction](docs/en/solids.md#active-materials-and-fluidstructure-interaction) | [Yielding and hardening](docs/en/mpm.md#elastoplasticity-and-yield-criteria) · [Muscles and tendons](docs/en/characters.md#muscles-and-tendons) |
+| [Large systems](docs/en/solids.md#simulation-scale-and-solvers) | [Implicit elasticity](docs/en/solids.md#elastic-time-steps-and-nonlinear-iterations) · [Modes, subspaces and hyper-reduction](docs/en/solids.md#modes-subspaces-and-hyper-reduction) | [Coarse material models](docs/en/solids.md#rigidification-coarsening-and-homogenization) · [Reduced contact](docs/en/solvers.md#contact-and-nonlinear-reduction) |
+| [Fracture and cutting](docs/en/solids.md#fracture-and-cutting) | [Brittle and ductile fracture, peridynamics and phase fields](docs/en/solids.md#cracks-and-damage) · [Fragments and fracture control](docs/en/solids.md#fragments-and-fracture-control) | [Virtual nodes and XFEM](docs/en/solids.md#tool-cutting-and-topology-updates) · [Cracks in MPM](docs/en/mpm.md#cracks-and-damage) · [Topology updates](docs/en/coupling.md#topology-updates) |
+| [Material inference and design](docs/en/solids.md#inverse-problems-design-and-validation) | [Measured deformation and microstructure](docs/en/solids.md#measurements-and-material-design) · [Inverse elasticity and differentiable contact](docs/en/solids.md#differentiable-deformation-and-self-contact) | [Rest shapes](docs/en/inverse.md#rest-shapes-and-predeformation) · [Learning material laws](docs/en/learning.md#measurements-and-constitutive-modeling) |
 
-- **[GAMES: Graphics And Mixed Environment Seminar](http://games-cn.org/)** Chinese CG communication platform *(in Chinese)*.
-- **[USTC "Frontiers of Computer Graphics" Summer School](http://staff.ustc.edu.cn/~lgliu/Courses/SummerSchool/USTC-summer-school.html)** | [Bilibili Videos](https://space.bilibili.com/1598639097) *(in Chinese)*.
-- **[Physics-Based Animation (physicsbasedanimation.com)](http://www.physicsbasedanimation.com/)** Paper collection.
-- **[Resource for Computer Graphics (Ke-Sen Huang)](http://kesen.realtimerendering.com/)** Paper collection.
-- **[SIGGRAPH Courses & Resources](https://blog.selfshadow.com/)**
-- **[Computer Graphics and Simulation Research Results](https://iphys.wordpress.com/)**
-- **[Interactive Graphics (SPH, PBD, etc.)](https://interactive-graphics.de/)** Code and papers.
-- **[GraphiCon Zhihu Column](https://zhuanlan.zhihu.com/graphicon)** *(in Chinese)*.
+#### Cloth and slender structures
 
-*(To be continued...)*
+| [Structure and task](docs/en/cloth.md#problem-index) | Geometry and mechanics | Solvers and detail |
+| --- | --- | --- |
+| [Cloth and thin shells](docs/en/cloth.md#cloth-and-thin-shells) | [Warp, weft and membrane strain](docs/en/cloth.md#particles-springs-and-membranes) · [Discrete and Kirchhoff–Love shells](docs/en/cloth.md#shell-energies-and-curvature) | [Implicit integration and strain limiting](docs/en/cloth.md#implicit-updates-and-projection) · [Strain constraints](docs/en/integration.md#discrete-material-constraints) |
+| [Wrinkles and folds](docs/en/cloth.md#integration-strain-limiting-and-detail) | [Creasing, crumpling and tearing](docs/en/cloth.md#wrinkles-folds-and-failure) · [Anisotropic refinement](docs/en/cloth.md#mesh-adaptation-and-solver-scalability) | [Reduction and detail transfer](docs/en/cloth.md#reduction-detail-transfer-and-prediction) · [Garment prediction](docs/en/learning.md#cloth-and-garments) |
+| [Layered contact](docs/en/cloth.md#contact-thickness-and-untangling) | [Thickness and initial intersections](docs/en/cloth.md#preventing-penetration-and-resolving-initial-intersections) · [Dry friction and parallel collisions](docs/en/cloth.md#friction-and-parallel-collision-handling) | [Intersection curves and untangling](docs/en/contact.md#intersection-curves-sidedness-and-untangling) · [Codimensional contact (C-IPC)](docs/en/contact.md#literature-and-implementations) |
+| [Yarn and textiles](docs/en/cloth.md#yarn-and-textiles) | [Knits and weaves](docs/en/cloth.md#yarn-dynamics) · [Stitch layout and fabrication](docs/en/cloth.md#stitches-and-fabrication) | [Yarn homogenization and reconstruction](docs/en/cloth.md#homogenization-and-geometric-reconstruction) · [Multiscale validation](docs/en/cloth.md#multiscale-representations-and-material-validation) |
+| [Rods and hair](docs/en/cloth.md#rods-and-hair) | [Discrete elastic rods (DER) and Cosserat rods](docs/en/cloth.md#centerlines-cross-sections-and-material-frames) · [Hairstyles and rest shapes](docs/en/cloth.md#hair-geometry-and-rest-shapes) | [Bundle friction and liquids](docs/en/cloth.md#hair-bundles-friction-and-liquids) · [Capillary uptake](docs/en/coupling.md#wet-fibers-and-porous-media) |
+| [Garment design](docs/en/cloth.md#garments-calibration-and-learning) | [Patterns and seams](docs/en/cloth.md#patterns-and-seams) · [Motion capture and material calibration](docs/en/cloth.md#capture-materials-and-inverse-problems) | [Experimental identification](docs/en/inverse.md#material-and-system-identification) · [Virtual try-on](docs/en/learning.md#cloth-and-garments) |
 
-## 4 Introductory Literature
+#### Liquids and gases
 
-- **[Siggraph '97 Course notes: Physically Based Modeling](http://www.cs.cmu.edu/~baraff/sigcourse/index.html)**
-- **[Physics-Based Animation (2005)](https://iphys.files.wordpress.com/2020/01/erleben.ea05.pdf)** Classic textbook.
-- **[Foundations of Physically Based Modeling and Animation (2017)](https://www.amazon.com/Foundations-Physically-Based-Modeling-Animation/dp/1482234602)** (Available in Chinese as [基于物理的建模与动画](https://book.douban.com/subject/35287308/))
-- **[Computer Animation: Algorithms and Techniques (2012)](https://www.amazon.com/Computer-Animation-Algorithms-Rick-Parent-ebook/dp/B0094DY2XU)** (Available in Chinese as [计算机动画算法与技术](https://book.douban.com/subject/30369027/))
-- **[Physics-Based Simulation](https://phys-sim-book.github.io/)** by Minchen Li & Chenfanfu Jiang.
-- **Fluid Mechanics:**
-  - *[Fluid Engine Development](https://www.routledge.com/Fluid-Engine-Development/Kim/p/book/9781498719926)* by Doyub Kim. Code: [Fluid Engine Dev](https://github.com/doyubkim/fluid-engine-dev). (Chinese translation available).
-  - *[Fluid Simulation for Computer Graphics](https://www.routledge.com/Fluid-Simulation-for-Computer-Graphics/Bridson/p/book/9781482232837)* by Robert Bridson.
-  - *[The Art of Fluid Animation](https://www.josstam.com/publications)* by Jos Stam. (Chinese translation available).
-- **Cloth:** *[Cloth Simulation for Computer Graphics](https://www.morganclaypool.com/toc/vcp/9/1)*
-- **Mass-Spring, FEM, PBD, Rigid Bodies:** *[Real Time Physics Class Notes](https://matthias-research.github.io/pages/publications/realtimeCoursenotes.pdf)*
-- **Game Dev Tutorial:** *[Video Game Physics Tutorial](https://www.toptal.com/game/video-game-physics-part-i-an-introduction-to-rigid-body-dynamics)*
-- **[SIGGRAPH 2018 Course: Parallel iterative solvers for real-time elastic deformations](http://www.cse.chalmers.se/~marcof/publication/sa2018course/)** Marco Fratarcangeli, Huamin Wang, Yin Yang.
-- **[SIGGRAPH 2020 Course: Dynamic Deformables: Implementation and Production Practicalities](http://www.tkim.graphics/DYNAMIC_DEFORMABLES/)** Theodore Kim, David Eberle.
+| [Flow](docs/en/fluids.md#phenomena-index) | [Interfaces and flow methods](docs/en/fluids.md#method-index) | Related problems |
+| --- | --- | --- |
+| [Free-surface liquids](docs/en/fluids.md#liquids-oceans-and-gasliquid-interfaces) | [VOF, level sets and dynamic meshes](docs/en/fluids.md#free-surfaces-and-multiple-scales) · [Particle surface reconstruction](docs/en/fluids.md#surface-reconstruction) | [Thin layers and anisotropic kernels](docs/en/sph.md#thin-layers-and-surface-reconstruction) · [Multimaterial interfaces](docs/en/coupling.md#interface-tracking) |
+| Drops and films | [Surface tension and wetting](docs/en/fluids.md#surface-tension-and-wetting) · [Viscous threads, sheets and soap films](docs/en/fluids.md#filaments-sheets-and-liquid-films) · [Surface flows](docs/en/fluids.md#surface-flows) | [Contact angles and capillarity](docs/en/coupling.md#capillarity-and-contact-lines) · [Particle surface forces](docs/en/sph.md#surface-tension-and-wetting) |
+| Bubbles and splashes | [Entrainment, foam and whitewater](docs/en/fluids.md#bubbles-foam-and-whitewater) · [Air pockets and films](docs/en/coupling.md#bubbles-and-films) | [Bubble oscillations](docs/en/sound.md#bubble-acoustics) · [Rain and surf sounds](docs/en/sound.md#liquids-and-precipitation) |
+| Oceans and rivers | [Wave spectra, dispersion and shallow water](docs/en/fluids.md#ocean-waves-and-shallow-water) · [Breaking waves, wakes and local 3D simulation](docs/en/fluids.md#breaking-waves-and-multiscale-water) | [Channel evolution](docs/en/terrain.md#channels-and-alluvial-landforms) · [Sediment transport](docs/en/coupling.md#sediment-and-multiphase-granular-flow) |
+| [Smoke and fire](docs/en/fluids.md#smoke-fire-and-the-atmosphere) | [Smoke, combustion and explosions](docs/en/fluids.md#smoke-and-combustion) · [Clouds and near-surface winds](docs/en/fluids.md#clouds-and-the-atmosphere) · [Vortices and turbulence](docs/en/fluids.md#vortices-and-turbulence) | [Reactive transport](docs/en/coupling.md#reactions-and-combustion) · [Wildfire spread](docs/en/terrain.md#vegetation-combustion-and-wildfire) · [Aeroacoustics](docs/en/sound.md#aeroacoustics-and-combustion) |
+| [Mixtures and complex fluids](docs/en/fluids.md#multiphase-and-complex-fluids) | [Stratification and mixing](docs/en/fluids.md#multiphase-flow-and-miscibility) · [Boiling and condensation](docs/en/fluids.md#phase-change-and-heat-transport) · [Viscosity and non-Newtonian fluids](docs/en/fluids.md#viscosity-and-non-newtonian-fluids) | [Ferrofluids](docs/en/fluids.md#ferrofluids) · [SPH mixtures](docs/en/sph.md#multiphase-and-non-newtonian-fluids) · [Viscoelasticity and phase change](docs/en/mpm.md#viscoelasticity-and-multiphysics-materials) |
+| [Fluids coupled to other media](docs/en/fluids.md#fluids-coupled-to-other-media) | [Fluid–structure interaction](docs/en/fluids.md#fluidstructure-interaction) · [Wet hair, cloth and porous media](docs/en/fluids.md#hair-fabric-and-porous-media) | [Coupled pressure and contact solves](docs/en/coupling.md#coupled-pressure-and-contact-solves) · [Pore flow](docs/en/mpm.md#pore-flow-and-wet-grains) |
+| [Flow capture and editing](docs/en/fluids.md#control-observations-and-data-driven-methods) | [Video and tomography](docs/en/fluids.md#reconstruction-and-parameter-identification) · [Keyframes, guidance and brushes](docs/en/fluids.md#motion-control-and-editing) · [Sparse volumes with OpenVDB](docs/en/fluids.md#volume-data-and-images) | [Differentiable fluids](docs/en/fluids.md#differentiable-fluids-and-optimization) · [Learned solvers and detail synthesis](docs/en/fluids.md#learned-solvers-and-detail-synthesis) |
 
-**Recommended Papers from GAMES103 (by Huamin Wang):**
-- **Rigid Bodies:** Witkin and Baraff. 2001. Physically Based Modeling – Rigid Body Dynamics. SIGGRAPH Courses.
-- **Shape Matching:** Muller et al. 2005. Meshless Deformations Based on Shape Matching. TOG.
-- **Implicit Integration Pioneers:** Baraff and Witkin. 1998. Large Step in Cloth Simulation. SIGGRAPH.
-- **Cloth:** Bridson et al. 2003. Simulation of Clothing with Folds and Wrinkles. SCA.
-- **Cloth:** Bergou et al. 2006. A Quadratic Bending Model for Inextensible Surfaces. SCA.
-- **PBD Improvement:** Muller. 2008. Hierarchical Position Based Dynamics. VRIPHYS.
-- **Projective Dynamics:** Bouaziz et al. 2014. Projective Dynamics: Fusing Constraint Projections for Fast Simulation. TOG.
-- **Constraints:** Tournier et al. 2015. Stable Constrained Dynamics. TOG.
+#### Sand, snow and grains
 
-- **[UBC CPSC 533d Animation Physics Reading List](https://www.cs.ubc.ca/~rbridson/courses/533d-winter-2005/reading.html)**
-- **[Game Developer's Book List](https://github.com/Asuka109/GameProgramBooks)** *(Notes mostly in Chinese)*
+| Material and scale | Constitutive laws and evolution | Discretization and coupling |
+| --- | --- | --- |
+| [Granular piles](docs/en/mpm.md#sand-snow-and-granular-materials) | [Grain and continuum scales](docs/en/mpm.md#scales-and-constitutive-models) · [Discrete elements (DEM), friction and cohesion](docs/en/mpm.md#discrete-elements-and-grain-contacts) | [Transitions between grains and continua](docs/en/mpm.md#transitions-between-grains-and-continua) · [Compliant contact](docs/en/contact.md#compliance-and-contact-patches) |
+| Dry sand and soil | [μ(I) rheology and Drucker–Prager plasticity](docs/en/mpm.md#dry-sand-and-continuum-rheology) · [Mohr–Coulomb and Cam-Clay](docs/en/mpm.md#elastoplasticity-and-yield-criteria) | [Material points](docs/en/mpm.md#material-point-method-mpm) · [Multimaterial contact](docs/en/mpm.md#contact-and-material-separation) |
+| Avalanches and powder snow | [Compaction, weak-layer failure and suspension](docs/en/mpm.md#snow-and-avalanches) · [Damage and cracks](docs/en/mpm.md#cracks-and-damage) | [Snow cover and glaciers](docs/en/terrain.md#windblown-sand-snow-and-ice) · [Adaptive MPM](docs/en/mpm.md#parallelism-and-adaptivity) |
+| Wet sand and mud | [Saturated soils, liquid bridges and landslides](docs/en/mpm.md#pore-flow-and-wet-grains) · [Air, water and grains](docs/en/coupling.md#sediment-and-multiphase-granular-flow) | [Porous media in SPH](docs/en/sph.md#heat-transport-and-porous-media) · [Erosion and deposition](docs/en/terrain.md#hydraulic-erosion-and-sediment) |
 
-*(To be continued...)*
+#### Terrain and vegetation
 
-## 5 Topics & Methods
+| Subject | Generation and evolution | Observation and interaction |
+| --- | --- | --- |
+| [Landform evolution](docs/en/terrain.md#landform-evolution) | [Height fields, layers and volumes](docs/en/terrain.md#surface-representation-and-geometry) · [Tectonic uplift and river incision](docs/en/terrain.md#tectonics-and-river-incision) | [Sketches and feature curves](docs/en/terrain.md#terrain-generation-and-editing) · [Inverse erosion and terrain synthesis](docs/en/terrain.md#inverse-and-data-driven-terrain-modeling) |
+| Watersheds and riverbeds | [D8, D∞ and Priority-Flood](docs/en/terrain.md#drainage-extraction-and-terrain-metrics) · [Meanders and alluvium](docs/en/terrain.md#channels-and-alluvial-landforms) | [Hydraulic erosion](docs/en/terrain.md#hydraulic-erosion-and-sediment) · [Shallow water equations](docs/en/fluids.md#ocean-waves-and-shallow-water) |
+| Slopes and windblown sand | [Weathering, seepage failure and slope relaxation](docs/en/terrain.md#hillslopes-and-weathering) · [Dunes and glacial erosion](docs/en/terrain.md#windblown-sand-snow-and-ice) | [Dry sand flow](docs/en/mpm.md#dry-sand-and-continuum-rheology) · [Avalanches](docs/en/mpm.md#snow-and-avalanches) |
+| [Plant growth](docs/en/terrain.md#growth-and-wind-driven-motion) | [L-systems, space colonization and branching](docs/en/terrain.md#plant-morphology-and-development) · [Tropisms, light and resource allocation](docs/en/terrain.md#environmental-response-and-resource-allocation) | [Point clouds to simulation-ready plants](docs/en/terrain.md#plant-reconstruction-and-editing) · [Competition in plant communities](docs/en/terrain.md#plant-communities-and-terrain-feedback) |
+| Wind and wildfire | [Branch and leaf mechanics in wind animation](docs/en/terrain.md#branch-and-leaf-mechanics-in-wind-animation) · [Burning vegetation](docs/en/terrain.md#vegetation-combustion-and-wildfire) | [Elastic rods](docs/en/cloth.md#centerlines-cross-sections-and-material-frames) · [Atmospheric flow](docs/en/fluids.md#clouds-and-the-atmosphere) · [Heat and reactions](docs/en/coupling.md#reactions-and-combustion) |
 
-**Rigid Body**
-- [Interactive Simulation of Rigid Body Dynamics in Computer Graphics](http://diglib.eg.org/bitstream/handle/10.2312/conf.EG2012.stars.095-134/095-134.pdf?sequence=1&isAllowed=y)
-- [Featherstone: Rigid Body Dynamics Algorithms](https://link.springer.com/book/10.1007/978-1-4899-7560-7)
-- [SIGGRAPH'21 Course: Contact and Friction Simulation for Computer Graphics](https://siggraphcontact.github.io/) by Sheldon Andrews & Kenny Erleben.
+#### Sound sources and propagation
 
-**Position Based Dynamics** - [A Survey on Position-Based Simulation Methods in Computer Graphics](http://citeseerx.ist.psu.edu/viewdoc/download?doi=10.1.1.491.1850&rep=rep1&type=pdf)
+| Stage | Models and algorithms | Related phenomena and tasks |
+| --- | --- | --- |
+| [Contact sound](docs/en/sound.md#from-motion-to-sound) | [Impacts, rolling and sliding](docs/en/sound.md#impact-and-sustained-contact) · [Shells, cloth and fracture](docs/en/sound.md#thin-structures-and-fracture) | [Impact impulses](docs/en/rigid.md#impact-and-restitution) · [Breakup](docs/en/solids.md#fragments-and-fracture-control) · [Crumpling](docs/en/cloth.md#wrinkles-folds-and-failure) |
+| Flow noise | [Bubble resonance](docs/en/sound.md#bubble-acoustics) · [Liquids and precipitation](docs/en/sound.md#liquids-and-precipitation) · [Flow noise and combustion](docs/en/sound.md#aeroacoustics-and-combustion) | [Entrainment and bubble clouds](docs/en/fluids.md#bubbles-foam-and-whitewater) · [Flames](docs/en/fluids.md#smoke-and-combustion) |
+| [Vibration and radiation](docs/en/sound.md#modes-propagation-and-reconstruction) | [Modal sound and mode compression](docs/en/sound.md#vibration-modes-and-reduction) · [FEM, BEM and precomputed acoustic transfer (PAT)](docs/en/sound.md#sound-radiation-and-transfer) | [Moving boundaries](docs/en/sound.md#moving-boundaries-and-wave-sources) · [Elastic modes](docs/en/solids.md#modes-subspaces-and-hyper-reduction) |
+| Propagation | [Rays, image sources and diffraction](docs/en/sound.md#geometric-acoustics) · [Finite-difference time-domain methods (FDTD)](docs/en/sound.md#wave-propagation) · [Hybrid solvers and reverberation](docs/en/sound.md#hybrid-solvers-and-reverberation) | [Dynamic scenes](docs/en/sound.md#precomputed-propagation-and-dynamic-scenes) · [HRTFs and Ambisonics](docs/en/sound.md#binaural-and-spatial-audio) |
+| Foley and design | [Object identification and inverse Foley](docs/en/sound.md#object-identification-and-inverse-foley) · [Learning sound sources from video and audio](docs/en/sound.md#data-driven-sound-sources) · [Material and geometry design](docs/en/sound.md#material-and-geometry-design) | [Sound fields and gradients](docs/en/sound.md#sound-field-reconstruction-and-differentiable-acoustics) · [Audiovisual evaluation](docs/en/sound.md#auditory-and-audiovisual-evaluation) |
 
-**MPM**
-- [The Material Point Method for Simulating Continuum Materials](https://www.math.ucla.edu/~cffjiang/research/mpmcourse/mpmcourse.pdf)
+#### Characters and biological motion
 
-**FEM**
-- [FEM Simulation of 3D Deformable Solids: A practitioner's guide to theory, discretization and model reduction](http://www.femdefo.org/)
+| [Subject and task](docs/en/characters.md#problem-index) | Motion and control | Motion and interaction |
+| --- | --- | --- |
+| [Skeletons and actuation](docs/en/characters.md#dynamics-and-policy-roles) | [States and controls](docs/en/characters.md#states-and-controls) · [Joint torques, stable PD and reaction forces](docs/en/characters.md#skeletons-actuation-and-reactions) | [Recursive dynamics](docs/en/rigid.md#forward-and-inverse-dynamics) · [Friction cones](docs/en/contact.md#friction-cones-and-nonsmooth-solvers) |
+| [Balance and gait](docs/en/characters.md#dynamics-and-control) | [SIMBICON and disturbance rejection](docs/en/characters.md#feedback-and-gait) · [Trajectory optimization and inverse control](docs/en/characters.md#trajectory-optimization-and-inverse-control) | [Task space and model predictive control (MPC)](docs/en/characters.md#task-space-and-online-planning) |
+| [Physics-based imitation](docs/en/characters.md#motion-representation-and-physics-based-imitation) | [Motion graphs and matching](docs/en/characters.md#motion-data-and-reference-generation) · [Reinforcement learning and DeepMimic](docs/en/characters.md#reinforcement-learning-and-motion-tracking) | [AMP, skill composition and diffusion policies](docs/en/characters.md#motion-priors-and-skill-composition) |
+| [Hands and interaction](docs/en/characters.md#manipulation-and-interaction) | [Grasping and human–object contact](docs/en/characters.md#end-effector-contact-and-manipulation) · [Paired interactions and retargeting](docs/en/characters.md#interpersonal-interaction-and-retargeting) | [Contact planning](docs/en/inverse.md#rigid-body-and-character-control) · [Robot control](docs/en/learning.md#character-and-robot-control) |
+| [Muscles and soft tissue](docs/en/characters.md#soft-tissue-and-biomimetics) | [Muscles and tendons](docs/en/characters.md#muscles-and-tendons) · [Inverse biomechanics and optimal control](docs/en/characters.md#motor-control-and-inverse-musculoskeletal-modeling) | [Skinning and volumetric tissue](docs/en/characters.md#volumetric-tissue-and-skin) · [Faces, eyes and hands](docs/en/characters.md#faces-eyes-and-hands) |
+| [Animals, soft bodies and crowds](docs/en/characters.md#animals-soft-bodies-and-crowds) | [Evolving morphology and gait](docs/en/characters.md#morphology-and-legged-locomotion) · [Swimming, flight and passive propulsion](docs/en/characters.md#swimming-flight-and-passive-motion) | [Boids, continuum crowds and ORCA](docs/en/characters.md#crowds-and-collision-avoidance) · [Fluid–structure interaction](docs/en/coupling.md#incompressible-flow-and-moving-solids) |
 
-**Energy Optimization Perspective** (Fast Mass-Spring, Projective Dynamics, Quasi-Newton, ADMM)
-- [Tiantian Liu's 2019 USTC Summer Course Lecture](https://www.bilibili.com/video/BV1hM4y1L7VY?p=5) *(in Chinese)*
+[Back to research map](#research-map) · [Case studies](#case-studies) · [Resources by topic](#resources-by-topic)
 
-**SPH**
-- [Eurographics Tutorial 2019: Smoothed Particle Hydrodynamics Techniques for the Physics Based Simulation of Fluids and Solids](https://interactivecomputergraphics.github.io/SPH-Tutorial/) Dan Koschier, Jan Bender, Barbara Solenthaler, Matthias Teschner. 
+### Cross-cutting problems
 
-**USTC Summer School - Physics Simulation Lectures *(all in Chinese)***
-- [Official Site](http://staff.ustc.edu.cn/~renjiec/SummerSchool_2022/index.html) | [Bilibili Videos](https://space.bilibili.com/1598639097/)
-- 2014 [Weiwei Xu] [Fast Elastic Deformation Simulation Techniques](https://www.bilibili.com/video/BV1gf4y1G7CZ?p=5)
-- 2016 [Jin Huang] [Linearization and Dimensionality Reduction in Elastic Simulation](https://www.bilibili.com/video/BV1m44y1k7L4?p=10)
-- 2017 [Paul Kry] [Physics Based Computer Animation Fundamentals](https://www.bilibili.com/video/BV1364y1v7Rv?p=38) *(English audio possible, hosted on Bilibili)*
-- 2018 [Juyong Zhang] [Numerical Optimization in Geometric Optimization and Physics Simulation](https://www.bilibili.com/video/BV1DL4y1e7N2?p=7)
-- 2019 [Tiantian Liu] [Towards Real-time Simulation of Deformable Objects](https://www.bilibili.com/video/BV1hM4y1L7VY?p=5)
-- 2021 [Bo Ren] [Graphics Multi-fluid Simulation Using Lagrangian Particle Methods](https://www.bilibili.com/video/BV1Kf4y157WW?p=8)
-- 2021 [Xiaopei Liu] [High-Performance Visual Fluid Computing and Applications](https://www.bilibili.com/video/BV1Kf4y157WW?p=9)
-- 2021 [Huamin Wang] [Real-Time Cloth Simulation on GPUs](https://www.bilibili.com/video/BV1Kf4y157WW?p=10)
-- 2021 [Ye Kuang, Jiancheng Liu] [Taichi Programming Language and Differentiable Physics Simulation](https://www.bilibili.com/video/BV1Kf4y157WW?p=21)
+#### Collisions and friction
 
-*(To be continued...)*
+| [Collision and contact](docs/en/contact.md#collision-detection-and-contact-response) | [Conditions and algorithms](docs/en/contact.md#problem-index) | Applications |
+| --- | --- | --- |
+| [Geometric queries](docs/en/contact.md#geometric-queries) | [Broad phase, SAP, BVH and SAT](docs/en/contact.md#broad-phase-and-bounding-volume-hierarchies) · [Narrow phase, GJK, EPA and distance fields](docs/en/contact.md#narrow-phase-distance-and-penetration-depth) | [Self-collision and contact manifolds](docs/en/contact.md#self-collision-and-contact-manifolds) · [Parallel cloth collisions](docs/en/cloth.md#friction-and-parallel-collision-handling) |
+| [Continuous collision detection (CCD)](docs/en/contact.md#continuous-collision-detection) | [Vertex–face, edge–edge and finite clearance](docs/en/contact.md#trajectories-and-primitives) · [Interval inclusion and exact predicates](docs/en/contact.md#deformable-meshes-and-exact-predicates) | [Conservative advancement and SDFs](docs/en/contact.md#rigid-bodies-and-nonlinear-trajectories) · [Joint trajectories](docs/en/rigid.md#rotational-trajectories-and-nonpenetration) |
+| [Normal response](docs/en/contact.md#response-models) | [Signorini conditions and restitution](docs/en/contact.md#normal-and-tangential-conditions) · [Impulses and LCPs](docs/en/contact.md#rigid-impacts-and-constraint-forces) | [Hertz contact and patches](docs/en/contact.md#compliance-and-contact-patches) · [Grain collisions](docs/en/mpm.md#discrete-elements-and-grain-contacts) |
+| [Friction and sliding](docs/en/contact.md#friction-and-validation) | [Coulomb friction and rolling resistance](docs/en/contact.md#normal-and-tangential-conditions) · [Friction cones and nonsmooth Newton methods](docs/en/contact.md#friction-cones-and-nonsmooth-solvers) | [Frictional time stepping](docs/en/integration.md#friction-and-contact) · [Hair friction](docs/en/cloth.md#hair-bundles-friction-and-liquids) |
+| [Dense contact and overlap](docs/en/contact.md#multiple-contacts-and-initial-intersections) | [Impact zones and dense contact](docs/en/contact.md#simultaneous-impacts-and-dense-contact) · [Intersection analysis and untangling](docs/en/contact.md#intersection-curves-sidedness-and-untangling) | [Stacking](docs/en/rigid.md#stacking-and-iterative-solvers) · [Layered dressing](docs/en/cloth.md#preventing-penetration-and-resolving-initial-intersections) |
+| [Incremental potential contact (IPC)](docs/en/contact.md#incremental-potential-contact-ipc) | [Barriers and safe step sizes](docs/en/contact.md#computational-steps) · [C-IPC and rigid IPC](docs/en/contact.md#literature-and-implementations) · [Parallel optimization and barrier-free methods](docs/en/contact.md#parallel-optimization-and-barrier-free-methods) | [Geometric feasibility](docs/en/integration.md#incremental-potentials-and-geometric-feasibility) · [Contact potentials and gradients](docs/en/contact.md#contact-potentials-and-gradients) |
+| [Mixed media](docs/en/contact.md#contact-across-media) | [Rigid and deformable bodies, rods and shells](docs/en/coupling.md#heterogeneous-solids-and-friction) · [Pressure, viscosity and contact](docs/en/coupling.md#coupled-pressure-and-contact-solves) | [Material separation](docs/en/mpm.md#contact-and-material-separation) · [Particles and rigid bodies](docs/en/sph.md#two-way-momentum-exchange) |
 
-## 6 Code & Tools
+#### Multiphysics and interfaces
 
-- [Code Replicability in Computer Graphics](https://replicability.graphics/): Collection of SIGGRAPH/TOG paper source codes.
-- [NumericalProjectsCollections](https://github.com/clatterrr/NumericalProjectsCollections): Open-source CG code curated by community members.
+| [Coupled system](docs/en/coupling.md#multiphysics-coupling-and-phase-change) | Exchanged quantities and boundary conditions | Methods |
+| --- | --- | --- |
+| [Interface exchange](docs/en/coupling.md#representative-problems) | [Forces and fluxes](docs/en/models.md#exchange-between-materials) · [No-slip, jumps and open boundaries](docs/en/coupling.md#boundary-conditions-and-exchange) | [Partitioned and monolithic solvers, added mass](docs/en/coupling.md#coupling-strategies) · [Coupled time stepping](docs/en/integration.md#coupled-time-stepping) |
+| [Interfaces and topology changes](docs/en/coupling.md#interfaces-boundaries-and-topology-changes) | [VOF, level sets and front tracking](docs/en/coupling.md#interface-tracking) · [Moving boundaries](docs/en/models.md#moving-boundaries-and-interfaces) | [Splitting, merging and remeshing](docs/en/coupling.md#topology-updates) · [Cutting solids](docs/en/solids.md#tool-cutting-and-topology-updates) |
+| Fluid–structure interaction (FSI) | [Moving solids and two-way pressure coupling](docs/en/coupling.md#incompressible-flow-and-moving-solids) · [Large-deformation solids](docs/en/fluids.md#fluidstructure-interaction) · [Shells and wet cloth](docs/en/cloth.md#sheets-coupled-to-other-media) | [Coupling SPH, FEM and MPM](docs/en/coupling.md#particles-and-mixed-discretizations) · [Two-way momentum exchange](docs/en/sph.md#two-way-momentum-exchange) |
+| Multiphase mixtures | [Pressure jumps and surface tension](docs/en/coupling.md#multiphase-flow-and-surface-tension) · [Species transport and free energy](docs/en/coupling.md#mixtures-and-species-transport) | [Dispersed and stratified phases](docs/en/fluids.md#multiphase-flow-and-miscibility) · [Multiphase particles](docs/en/sph.md#multiphase-and-non-newtonian-fluids) |
+| Wetting and seepage | [Triple lines and adhesion](docs/en/coupling.md#capillarity-and-contact-lines) · [Surfactants and films](docs/en/coupling.md#bubbles-and-films) | [Porous bodies and wet fibers](docs/en/coupling.md#wet-fibers-and-porous-media) · [Capillary bridges and sediment](docs/en/coupling.md#sediment-and-multiphase-granular-flow) |
+| Heat and reactions | [Latent heat, freezing and evaporation](docs/en/coupling.md#heat-transport-and-phase-change) · [Flame propagation and surface combustion](docs/en/coupling.md#reactions-and-combustion) | [Particle heat transport](docs/en/sph.md#heat-transport-and-porous-media) · [Heat and mechanics](docs/en/mpm.md#viscoelasticity-and-multiphysics-materials) · [Wildfires](docs/en/terrain.md#vegetation-combustion-and-wildfire) |
+| Field forces | [Breakdown and magnetic forces](docs/en/coupling.md#electromagnetic-fields-and-mechanics) · [Magnetic free surfaces](docs/en/fluids.md#ferrofluids) | [Magnetic shells](docs/en/solids.md#active-materials-and-fluidstructure-interaction) · [Magnetic rigid bodies](docs/en/rigid.md#fluids-fields-and-fracture) |
+| Scales and subdomains | [Near and far fields, discrete and continuum coupling](docs/en/coupling.md#multiscale-and-distributed-coupling) · [Particles and background grids](docs/en/models.md#particles-and-background-grids) | [Height fields and breaking waves](docs/en/fluids.md#breaking-waves-and-multiscale-water) · [Interdomain data exchange](docs/en/solvers.md#parallelism-and-load-balancing) |
 
-**Open Source Engines & Libraries:**
-- **Taichi:** [Taichi Graphics](https://taichi.graphics/) High-performance graphics programming language.
-- **ZENO:** [ZENO](https://github.com/zenustech/zeno) Node-based 3D engine by ZenoTech.
-- **libigl:** [libigl](https://libigl.github.io/) Lightweight geometry processing library for researchers.
-- **Box2D:** [Box2D](http://www.box2d.org/) Classic 2D physics engine.
-- **ODE:** [Open Dynamics Engine](http://ode.org/) Classic rigid body library.
-- **Bullet/pyBullet:** [Bullet engine](https://pybullet.org/wordpress/) 3D physics engine (rigid/soft bodies) with C++/Python interfaces.
-- **DART:** [Dynamic Animation and Robotics Toolkit](https://dartsim.github.io/index.html) Robotics simulation & RL.
-- **PhysX / FleX:** [PhysX](https://developer.nvidia.com/gameworks-physx-overview) | [FleX](https://developer.nvidia.com/flex) Open-sourced NVIDIA game physics engines.
-- **ARCSim:** [ARCSim](http://graphics.berkeley.edu/resources/ARCSim/index.html) Adaptive Refining and Coarsening Simulator for cloth.
-- **OpenCloth:** [OpenCloth](https://github.com/mmmovania/opencloth) Cloth simulation.
-- **Pinocchio:** [Pinocchio](https://github.com/stack-of-tasks/pinocchio) Robotics simulation.
-- **MuJoCo:** [mujoco.org](https://mujoco.org/) Robotics simulation (generalized coordinates), open-sourced by DeepMind.
-- **ReactPhysics3D:** [www.reactphysics3d.com](https://www.reactphysics3d.com/) Rigid bodies.
-- **Simbody:** [Simbody](https://simtk.org/projects/simbody/) Multibody dynamics, biomechanics.
-- **Chrono:** [Project Chrono](https://projectchrono.org/) Multibody dynamics, FEM, vehicles.
-- **IPC:** [IPC](https://github.com/ipc-sim/IPC) Incremental Potential Contact.
-- **RigidBodyDynamics.jl:** [RigidBodyDynamics.jl](https://github.com/JuliaRobotics/RigidBodyDynamics.jl) Rigid body dynamics in Julia.
-- **RBDL:** [RBDL](https://github.com/rbdl/rbdl) Rigid Body Dynamics Library (implements Featherstone's algorithms).
-- **GEAR:** [GEAR](https://github.com/junggon/gear) Multibody dynamics library based on Lie groups/spatial algebra.
-- **PBD:** [PositionBasedDynamics](https://github.com/InteractiveComputerGraphics/PositionBasedDynamics)
-- **SPH:** [SPlisHSPlasH](https://github.com/InteractiveComputerGraphics/SPlisHSPlasH)
-- **Fluid Engine Dev:** [Fluid Engine Dev](https://github.com/doyubkim/fluid-engine-dev) Fluid simulation library.
-- **PhysBAM:** [PhysBAM](http://physbam.stanford.edu/) A comprehensive physics simulation library (rigid, deformable, fluids, cloth, FSI, etc.).
-- **mantaflow:** [mantaflow](http://mantaflow.com/index.html) Extensible fluid simulation framework.
-- **Vega:** [VEGA FEM LIBRARY](http://barbic.usc.edu/vega/) FEM simulation.
-- **NVIDIA Warp:** [NVIDIA Warp](https://nvidia.github.io/warp/) High-performance Python framework for GPU simulation by Miles Macklin.
-- **David.li:** [david.li](http://david.li/) WebGL physics simulation experiments.
-- **SimpleSimulationEngine:** [SimpleSimulationEngine](https://github.com/ProkopHapala/SimpleSimulationEngine) Simulation/numerical library with C++/Python/Web interfaces.
-- **Multibody Survey:** [Survey of Multibody Dynamics Software](http://www.cs.rpi.edu/~trink/sim_packages.html)
-- **Matrix Calculus:** [matrixcalculus.org](http://www.matrixcalculus.org/) Online matrix calculus tool.
+#### Inverse problems, design and control
 
-**Commercial Software:**
-- [Houdini](https://www.sidefx.com/)
-- [Blender](https://www.blender.org/) (Open Source / Free)
-- [Maya](https://www.autodesk.com/products/maya/)
-- [Unity](https://unity.com/)
-- [Unreal Engine](https://www.unrealengine.com/)
+| [Inverse problems](docs/en/inverse.md#control-design-and-inverse-problems) | [Unknowns and solvers](docs/en/inverse.md#method-index) | [Observations and applications](docs/en/inverse.md#problem-index) |
+| --- | --- | --- |
+| [Parameter fitting](docs/en/inverse.md#experiments-observations-and-reconstruction) | [Parameters, observations and priors](docs/en/inverse.md#parameterization-and-observations) · [Identifiability](docs/en/inverse.md#identification-and-validation) · [Ensemble filtering and CMA-ES](docs/en/inverse.md#solution-strategies) | [Material and system identification](docs/en/inverse.md#material-and-system-identification) · [Calibration and uncertainty](docs/en/models.md#calibration-and-uncertainty) |
+| Scene capture | [Images, depth and volumes](docs/en/inverse.md#images-and-volume-data) · [Sound and cross-modal observations](docs/en/inverse.md#sound-and-cross-modal-observations) | [Smoke density](docs/en/fluids.md#reconstruction-and-parameter-identification) · [Plant geometry](docs/en/terrain.md#plant-reconstruction-and-editing) · [Sound inversion](docs/en/sound.md#object-identification-and-inverse-foley) |
+| [Motion control](docs/en/inverse.md#motion-and-control) | [Spacetime constraints and trajectory optimization](docs/en/inverse.md#spacetime-control-and-trajectory-optimization) · [Rigid body and character control](docs/en/inverse.md#rigid-body-and-character-control) | [Motion editing](docs/en/rigid.md#trajectory-editing-and-inverse-search) · [Inverse control](docs/en/characters.md#trajectory-optimization-and-inverse-control) · [Dexterous manipulation](docs/en/characters.md#end-effector-contact-and-manipulation) |
+| Art direction | [Target shapes, densities and control forces](docs/en/inverse.md#deformation-and-fluid-control) · [Flow guidance and detail preservation](docs/en/fluids.md#motion-control-and-editing) | [Fracture direction design](docs/en/solids.md#fragments-and-fracture-control) · [Terrain editing](docs/en/terrain.md#terrain-generation-and-editing) · [Timbre design](docs/en/sound.md#material-and-geometry-design) |
+| [Shape design](docs/en/inverse.md#geometry-materials-and-fabrication) | [Inverse elasticity and rest shapes](docs/en/inverse.md#rest-shapes-and-predeformation) · [Topology and material design](docs/en/inverse.md#topology-and-material-design) | [Sag-free initialization](docs/en/cloth.md#hair-geometry-and-rest-shapes) · [Patterns](docs/en/cloth.md#patterns-and-seams) · [Material design](docs/en/solids.md#measurements-and-material-design) |
+| Soft robotics | [Morphology search, compliant mechanisms and pneumatic actuation](docs/en/inverse.md#mechanisms-and-soft-robots) · [Morphology and gait co-design](docs/en/characters.md#morphology-and-legged-locomotion) | [Soft body control](docs/en/learning.md#fluid-and-soft-body-control) · [Differentiable MPM](docs/en/mpm.md#differentiable-simulation-and-material-identification) |
 
-**Solvers:**
-- **Eigen:** [eigen.tuxfamily.org](https://eigen.tuxfamily.org/) C++ template library for linear algebra (dense/sparse).
-- **Intel MKL:** [Intel oneAPI Math Kernel Library](https://www.intel.com/content/www/us/en/developer/tools/oneapi/onemkl.html) 
-- **PARDISO:** [PARDISO](https://www.pardiso-project.org/) Large-scale sparse linear system solver (C/C++, Julia, Fortran, Matlab).
-- **SuiteSparse:** [SuiteSparse](https://people.engr.tamu.edu/davis/suitesparse.html) Large-scale sparse linear system solver.
+#### Differentiable simulation
 
-*(To be continued...)*
+| [Quantity](docs/en/inverse.md#differentiable-simulation) | Derivatives and algorithms | Applications and checks |
+| --- | --- | --- |
+| States and residuals | [JVPs, VJPs, unrolling and implicit differentiation](docs/en/inverse.md#derivative-quantities) · [Linear systems and trajectory adjoints](docs/en/inverse.md#residuals-trajectories-and-events) | [Automatic differentiation and checkpointing](docs/en/inverse.md#representative-approaches) · [Gradient checks](docs/en/inverse.md#gradient-checks) |
+| Contact and events | [Friction and event timing](docs/en/inverse.md#differentiating-rigid-motion-friction-and-contact) · [Contact gradients](docs/en/contact.md#contact-potentials-and-gradients) | [Multibody derivatives](docs/en/rigid.md#derivatives-of-dynamics) · [Differentiable deformation](docs/en/solids.md#differentiable-deformation-and-self-contact) · [Fabric parameter fitting](docs/en/cloth.md#capture-materials-and-inverse-problems) |
+| Fields and particles | [Differentiating fluids and particles](docs/en/inverse.md#differentiating-fluids-and-particles) · [Flow maps and adjoint control](docs/en/fluids.md#differentiable-fluids-and-optimization) | [Differentiable SPH](docs/en/sph.md#control-and-differentiable-simulation) · [Material identification](docs/en/mpm.md#differentiable-simulation-and-material-identification) · [Differentiable acoustics](docs/en/sound.md#sound-field-reconstruction-and-differentiable-acoustics) |
 
-## 7 Conferences & Journals
+#### Animation production and detail
 
-### Conferences
-| Abbreviation | Full Name |
-| :--- | :--- |
-| SIGGRAPH / SIGGRAPH ASIA | [ACM Special Interest Group on Computer Graphics](https://www.siggraph.org/) |
-| Eurographics | [Annual Conference of the European Association for Computer Graphics](https://www.eg.org/wp/) |
-| PG | [Pacific Conference on Computer Graphics and Applications](https://pg2022.org/) |
-| SCA | [ACM SIGGRAPH/Eurographics Symposium on Computer Animation](https://computeranimation.org/) |
-| I3D | [ACM SIGGRAPH Symposium on Interactive 3D Graphics and Games](http://i3dsymposium.github.io/) |
-| MIG | [The ACM SIGGRAPH Conference on Motion, Interaction and Games](https://mig2021.inria.fr/submission/) |
-| IEEE VR | [IEEE Conference on Virtual Reality and 3D User Interfaces](https://ieeevr.org/) |
+| Input | Representation and actuation | Geometry and appearance |
+| --- | --- | --- |
+| Surface models | [Volume meshing](docs/en/solids.md#volume-meshes-and-complex-boundaries) · [Unfitted embedding](docs/en/models.md#embedded-and-unfitted-discretizations) | [Deformation graphs, weights and display surfaces](docs/en/models.md#geometry-and-state-representations) |
+| Characters and garments | [Motion capture and references](docs/en/characters.md#motion-data-and-reference-generation) · [Patterns and seams](docs/en/cloth.md#patterns-and-seams) | [Dual quaternion skinning and skin deformation](docs/en/characters.md#volumetric-tissue-and-skin) · [Wrinkle transfer](docs/en/cloth.md#reduction-detail-transfer-and-prediction) |
+| Hair and vegetation | [Hair rest shapes](docs/en/cloth.md#hair-geometry-and-rest-shapes) · [Point clouds and simulation-ready plants](docs/en/terrain.md#plant-reconstruction-and-editing) | [Guide hair interpolation](docs/en/cloth.md#hair-bundles-friction-and-liquids) · [Wind-driven motion](docs/en/terrain.md#branch-and-leaf-mechanics-in-wind-animation) |
+| Fluid particles and volumes | [Isosurfaces and screen-space reconstruction](docs/en/fluids.md#surface-reconstruction) · [Volumes and participating media](docs/en/fluids.md#volume-data-and-images) | [Upsampling and style transfer](docs/en/learning.md#flow-detail-and-interfaces) · [Spray and whitewater](docs/en/fluids.md#bubbles-foam-and-whitewater) |
+| Scenes and caches | [Alembic, OpenUSD and UsdPhysics](docs/en/software.md#production-and-experimentation) · [Units and scale](docs/en/models.md#dimensions-and-similarity) | [Sparse voxels](docs/en/solvers.md#sparse-storage-and-assembly) · [OpenVDB and NanoVDB](docs/en/fluids.md#volume-data-and-images) |
 
-<br/> 
+[Back to research map](#research-map) · [Case studies](#case-studies) · [Resources by topic](#resources-by-topic)
 
-### Journals
+### Computational methods
 
-| Abbreviation | Full Name | IF | JCR Quartile |
-| :--- | :--- | :---: | :---: |
-| TOG | [ACM Transactions on Graphics](https://dl.acm.org/journal/tog) | 9.5 | Q1 |
-| TVCG | [IEEE Transactions on Visualization and Computer Graphics](https://www.computer.org/csdl/journal/tg) | 5.2 | Q1 |
-| CGF | [Computer Graphics Forum](https://onlinelibrary.wiley.com/journal/14678659) | 2.7 | Q2 |
-| C&G | [Computers & Graphics](https://www.journals.elsevier.com/computers-and-graphics) | 2.5 | Q2 |
-| TVC | [The Visual Computer](https://www.springer.com/journal/371) | 3.0 | Q2 |
-| CAVW | [Computer Animation and Virtual Worlds](https://onlinelibrary.wiley.com/journal/1546427x) | 1.5 | Q3 |
-| GM| [Graphical Models](http://www.elsevier.com/locate/gmod) | 1.5 | Q3 |
-| IEEE CG&A | [IEEE Computer Applications and Graphics](https://www.computer.org/csdl/magazine/cg) | 2.0 | Q3 |
-| CVMJ | [Computational Visual Media](https://www.springer.com/journal/41095/) | 12.9 | Q1 |
-| PACMCGIT | [Proceedings of the ACM on Computer Graphics and Interactive Techniques](https://dl.acm.org/journal/pacmcgit) | 2.3 | Q3 |
+#### Modeling and spatial discretization
+
+| [Modeling and geometry](docs/en/models.md#physical-models-and-geometric-representations) | [States and discretization](docs/en/models.md#method-index) | [Systems](docs/en/models.md#problem-index) |
+| --- | --- | --- |
+| Equations and scale | [Discrete and continuum mechanics](docs/en/models.md#motion-and-materials) · [Dimensional analysis, Reynolds and Froude numbers](docs/en/models.md#dimensions-and-similarity) | [Rotational inertia](docs/en/rigid.md#mass-inertia-and-rotation) · [Euler, Navier–Stokes and compressible flow](docs/en/fluids.md#equations-and-representations) |
+| Material laws | [Energy and material history](docs/en/models.md#strain-and-constitutive-laws) · [Curves, membranes and shells](docs/en/models.md#curves-and-shells) | [Hyperelastic FEM](docs/en/solids.md#selected-papers) · [Curvature energy](docs/en/cloth.md#shell-energies-and-curvature) · [Rod bending and twist](docs/en/cloth.md#centerlines-cross-sections-and-material-frames) |
+| Kinematics | [Lagrangian, Eulerian, ALE and embedded surfaces](docs/en/models.md#geometry-and-state-representations) · [Delaunay and volume meshing](docs/en/models.md#mesh-generation-and-discrete-geometry) | [Complex boundaries](docs/en/solids.md#volume-meshes-and-complex-boundaries) · [Terrain geometry](docs/en/terrain.md#surface-representation-and-geometry) |
+| [Meshes and spatial operators](docs/en/models.md#meshes-and-spatial-operators) | [Discrete Laplacians and exterior derivatives](docs/en/models.md#discrete-geometric-operators) · [Finite differences (FDM), finite volumes (FVM) and spectral methods](docs/en/models.md#grid-and-mesh-discretization) | [MAC grids, DG and virtual elements (VEM)](docs/en/fluids.md#grids-and-geometric-discretization) · [Surface flow](docs/en/fluids.md#surface-flows) |
+| Weak forms | [Mixed FEM and volumetric locking](docs/en/models.md#volume-discretization-and-locking) · [Unfitted meshes, BEM and XFEM](docs/en/models.md#embedded-and-unfitted-discretizations) | [Element quadrature](docs/en/solids.md#elements-and-numerical-integration) · [Cutting](docs/en/solids.md#tool-cutting-and-topology-updates) · [Acoustic radiation](docs/en/sound.md#sound-radiation-and-transfer) |
+| [Particles, fields and interfaces](docs/en/models.md#particles-fields-and-interfaces) | [Kernel methods and meshfree methods](docs/en/models.md#kernel-approximation-and-meshfree-methods) · [Particle–grid transfers](docs/en/models.md#particles-and-background-grids) · [Explicit and implicit interfaces](docs/en/models.md#moving-boundaries-and-interfaces) | [SPH and MPS](docs/en/fluids.md#particle-fluids-and-incompressibility) · [Point-based solids](docs/en/solids.md#meshfree-eulerian-and-boundary-methods) |
+
+#### Transport and pressure
+
+| [Flow problem](docs/en/fluids.md#physical-models-and-spatial-discretization) | Algorithms | Related methods |
+| --- | --- | --- |
+| [Advection](docs/en/fluids.md#transport-pressure-and-vorticity) | [Semi-Lagrangian advection, Stable Fluids, BFECC and MacCormack](docs/en/fluids.md#advection-and-numerical-dissipation) | [Conservative transport](docs/en/models.md#pressure-projection-and-transport) · [Operator splitting](docs/en/integration.md#operator-splitting) |
+| Long-time transport | [Flow maps, BiMocq² and covectors](docs/en/fluids.md#flow-maps) | [Neural and particle flow maps (NFM, PFM)](docs/en/fluids.md#open-source-implementations) · [Flow map derivatives](docs/en/fluids.md#differentiable-fluids-and-optimization) |
+| Pressure solve | [Pressure projection, GFM and cut cells](docs/en/fluids.md#pressure-projection-and-boundaries) · [Divergence and density constraints](docs/en/integration.md#pressure-and-density-constraints) | [Pressure and viscosity systems](docs/en/solvers.md#pressure-and-diffusion) · [Boundary conditions](docs/en/coupling.md#boundary-conditions-and-exchange) |
+| Vortices | [Vorticity confinement, particles, filaments and sheets](docs/en/fluids.md#vortices-and-turbulence) · [Particle viscosity and vorticity refinement](docs/en/sph.md#viscosity-and-vorticity) | [Spectral reduction](docs/en/fluids.md#reduced-and-spectral-models) · [Coarse-grid corrections](docs/en/learning.md#discrete-operators-closures-and-corrections) |
+| Kinetic methods | [Lattice Boltzmann method (LBM)](docs/en/fluids.md#lattice-boltzmann-methods) · [Kinetic flux reconstruction](docs/en/fluids.md#grids-and-geometric-discretization) | [Multiphase kinetics](docs/en/coupling.md#multiphase-flow-and-surface-tension) · [Solid boundary coupling](docs/en/coupling.md#particles-and-mixed-discretizations) |
+
+#### Particles and grids
+
+| Method | Discretization and updates | Boundaries, errors and applications |
+| --- | --- | --- |
+| [SPH](docs/en/sph.md#scope-of-particle-discretization) | [Kernels, consistency, δ-SPH and particle shifting](docs/en/sph.md#kernels-and-particle-distributions) · [Neighbor search and adaptivity](docs/en/sph.md#neighborhood-search-and-adaptivity) | [Elastic solids and grains](docs/en/sph.md#elastic-solids-and-grains) · [Free surfaces](docs/en/sph.md#thin-layers-and-surface-reconstruction) |
+| SPH pressure solvers | [WCSPH, PCISPH, PBF, IISPH and DFSPH](docs/en/sph.md#pressure-and-incompressibility) | [Density and divergence projections](docs/en/integration.md#pressure-and-density-constraints) · [Dam breaks and hydrostatics](docs/en/sph.md#data-and-benchmarks) |
+| [SPH walls and coupling](docs/en/sph.md#viscosity-boundaries-and-coupling) | [Ghost particles, density and volume maps, open boundaries](docs/en/sph.md#walls-and-open-boundaries) · [Two-way forces](docs/en/sph.md#two-way-momentum-exchange) | [Wetting](docs/en/sph.md#surface-tension-and-wetting) · [Non-Newtonian flow](docs/en/sph.md#multiphase-and-non-newtonian-fluids) · [Heat and seepage](docs/en/sph.md#heat-transport-and-porous-media) |
+| Particle–grid transfers | [PIC, FLIP, APIC and higher-order transfers](docs/en/fluids.md#particlegrid-transfers) · [PolyPIC, angular momentum and dissipation](docs/en/mpm.md#transfer-and-material-errors) | [Spacetime transfers](docs/en/models.md#particles-and-background-grids) · [Fluid MPM](docs/en/fluids.md#material-points-for-fluids) |
+| [Material point method (MPM)](docs/en/mpm.md#material-point-method-mpm) | [P2G, grid update and G2P](docs/en/mpm.md#basic-formulation) · [GIMP, CPDI, MLS-MPM and CPIC](docs/en/mpm.md#selected-papers) | [Quadrature, grid crossing and locking](docs/en/mpm.md#quadrature-and-grid-crossing) · [USF, USL and MUSL stress updates](docs/en/mpm.md#time-integration-and-stability) |
+| History and splitting | [Yield criteria](docs/en/mpm.md#elastoplasticity-and-yield-criteria) · [Multimaterial friction](docs/en/mpm.md#contact-and-material-separation) · [Explicit cracks and phase fields](docs/en/mpm.md#cracks-and-damage) | [Multiphysics materials](docs/en/mpm.md#viscoelasticity-and-multiphysics-materials) · [FEM–MPM coupling](docs/en/coupling.md#heterogeneous-solids-and-friction) |
+
+#### Time integration and constraints
+
+| [Time stepping](docs/en/integration.md#time-integration-and-stability) | [Formulations and algorithms](docs/en/integration.md#method-index) | [Systems and constraints](docs/en/integration.md#problem-index) |
+| --- | --- | --- |
+| One-step and multistep methods | [Euler, Verlet and Newmark](docs/en/integration.md#method-comparison) · [Runge–Kutta, BDF and stability regions](docs/en/integration.md#one-step-and-multistep-methods-and-stability-regions) | [CFL condition and dissipation](docs/en/integration.md#stiffness-and-numerical-dissipation) · [Step size and iteration error](docs/en/integration.md#time-step-and-iteration-errors) |
+| Geometric and variational methods | [Discrete action, symplectic structure and momentum](docs/en/integration.md#geometric-and-variational-integration) · [Backward Euler and incremental potentials](docs/en/integration.md#from-time-stepping-to-optimization) | [Lie group integration](docs/en/rigid.md#geometric-integration-and-orientation-constraints) · [Nonlinear elasticity](docs/en/solids.md#elastic-time-steps-and-nonlinear-iterations) |
+| Stiffness and stability | [Explicit, symplectic and implicit Euler](docs/en/integration.md#method-comparison) · [Generalized-α and exponential integrators](docs/en/integration.md#stiffness-and-numerical-dissipation) | [Implicit cloth](docs/en/cloth.md#implicit-updates-and-projection) · [MPM stability](docs/en/mpm.md#time-integration-and-stability) |
+| [Splitting and multiple rates](docs/en/integration.md#splitting-projection-and-multiscale-time-stepping) | [Strang splitting and IMEX](docs/en/integration.md#operator-splitting) · [Substeps, local time steps and asynchronous updates](docs/en/integration.md#multirate-and-asynchronous-updates) | [Coupled time stepping](docs/en/integration.md#coupled-time-stepping) · [Asynchronous contact](docs/en/contact.md#simultaneous-impacts-and-dense-contact) |
+| [Projection](docs/en/integration.md#constraints-projection-and-optimization) | [Holonomic, nonholonomic and compliant constraints](docs/en/integration.md#constraint-formulations) · [Baumgarte, SHAKE and RATTLE](docs/en/integration.md#drift-and-consistent-initialization) | [Joint drift](docs/en/rigid.md#closed-loops-joints-and-actuation) · [Multipliers and saddle points](docs/en/solvers.md#saddle-point-and-constrained-systems) |
+| Position and strain | [Position-based dynamics (PBD, XPBD)](docs/en/integration.md#pbd-and-xpbd) · [Discrete material constraints](docs/en/integration.md#discrete-material-constraints) | [Cloth strain limiting](docs/en/cloth.md#implicit-updates-and-projection) · [Position-based fluids (PBF)](docs/en/sph.md#pressure-and-incompressibility) |
+| Local–global iterations | [Projective dynamics (PD) and ADMM](docs/en/integration.md#projective-dynamics-and-extensions) · [Local projection and global system](docs/en/integration.md#local-and-global-updates) | [Block and primal–dual updates](docs/en/integration.md#block-and-primaldual-updates) · [Fixed-point acceleration](docs/en/solvers.md#acceleration-and-splitting) |
+| [Impacts](docs/en/integration.md#nonsmooth-events-and-contact) | [Event-driven and fixed steps](docs/en/integration.md#collisions-and-time-stepping) · [Impulse and friction](docs/en/integration.md#friction-and-contact) | [Incremental potentials and geometric feasibility](docs/en/integration.md#incremental-potentials-and-geometric-feasibility) · [Continuous detection](docs/en/contact.md#continuous-collision-detection) |
+
+#### Linear and nonlinear solvers
+
+| [System](docs/en/solvers.md#numerical-solvers-and-optimization) | [Algorithms](docs/en/solvers.md#method-index) | [Structure and applications](docs/en/solvers.md#problem-index) |
+| --- | --- | --- |
+| Sparse direct methods | [Cholesky, LDLᵀ, LU and QR](docs/en/solvers.md#linear-systems-and-preconditioning) · [Sparse factor updates and reuse](docs/en/solvers.md#sparse-direct-methods) | [Global PD solve](docs/en/integration.md#local-and-global-updates) |
+| Linear iterations | [Krylov methods, CG, MINRES, GMRES and LSQR](docs/en/solvers.md#krylov-subspace-methods) | [Positive definiteness and PCG](docs/en/solvers.md#linear-systems-and-preconditioning) · [Jacobi, IC and ILU](docs/en/solvers.md#preconditioning-and-smoothing) |
+| Elliptic equations | [Pressure and diffusion](docs/en/solvers.md#pressure-and-diffusion) · [Multilevel solvers and domain decomposition](docs/en/solvers.md#multilevel-solvers-and-domain-decomposition) · [Geometric and algebraic multigrid (AMG)](docs/en/solvers.md#geometric-and-algebraic-multigrid) | [Pressure boundaries](docs/en/fluids.md#pressure-projection-and-boundaries) · [Mixed elasticity](docs/en/solids.md#near-incompressibility-and-locking) |
+| KKT systems | [Saddle points and Schur complements](docs/en/solvers.md#saddle-point-and-constrained-systems) · [Primal–dual iterations](docs/en/integration.md#block-and-primaldual-updates) | [Joint trees](docs/en/rigid.md#forward-and-inverse-dynamics) · [Mixed FEM](docs/en/models.md#volume-discretization-and-locking) |
+| Nonlinear solves | [Inexact Newton, L-BFGS, Gauss–Newton and SQP](docs/en/solvers.md#nonlinear-and-block-iterations) | [Projected Newton and Hessian modification](docs/en/solvers.md#curvature-and-newton-directions) · [Elasticity solvers](docs/en/solids.md#elastic-time-steps-and-nonlinear-iterations) |
+| Splitting and block iterations | [ADMM and Anderson acceleration](docs/en/solvers.md#acceleration-and-splitting) · [Vertex block descent (VBD, AVBD)](docs/en/solvers.md#nonlinear-and-block-iterations) | [Multicolor and primal–dual updates](docs/en/integration.md#block-and-primaldual-updates) |
+| Unilateral contact and friction | [Active sets, projected Gauss–Seidel (PGS) and interior-point methods](docs/en/solvers.md#contact-iterations) · [Nonsmooth Newton](docs/en/contact.md#friction-cones-and-nonsmooth-solvers) | [LCPs and friction](docs/en/rigid.md#contact-forces-and-complementarity-time-stepping) · [Feasibility and termination](docs/en/solvers.md#convergence-and-stopping-criteria) |
+
+#### Reduction, adaptivity and parallelism
+
+| [Scale and cost](docs/en/solvers.md#reduction-adaptivity-and-parallel-computing) | Algorithms and data structures | Applications |
+| --- | --- | --- |
+| [Reduction and POD](docs/en/solvers.md#model-reduction-and-adaptivity) | [Bases, sparse quadrature and DEIM](docs/en/solvers.md#bases-and-sampling) · [Contact and local full-space solves](docs/en/solvers.md#contact-and-nonlinear-reduction) | [Modes and subspaces](docs/en/solids.md#modes-subspaces-and-hyper-reduction) · [Nonlinear reduction](docs/en/learning.md#latent-spaces-and-continuous-representations) |
+| Reduced fluids | [Snapshot projection, eigenfields and local spectral bases](docs/en/solvers.md#fluid-and-spectral-reduction) · [Spectral and reduced simulation](docs/en/fluids.md#reduced-and-spectral-models) | [Reduced control](docs/en/fluids.md#differentiable-fluids-and-optimization) · [Latent fluid models](docs/en/learning.md#grids-and-fluid-fields) |
+| Adaptive discretization | [Local refinement, remeshing and rigidification](docs/en/solvers.md#adaptive-discretization) · [Shell refinement](docs/en/cloth.md#mesh-adaptation-and-solver-scalability) | [Particle splitting and merging](docs/en/sph.md#neighborhood-search-and-adaptivity) · [Sparse grids and local refinement](docs/en/fluids.md#adaptive-and-parallel-computation) |
+| [Computer architecture](docs/en/solvers.md#computer-architecture) | [Matrix-free operators and partial assembly](docs/en/solvers.md#matrix-free-operators-and-partial-assembly) · [Sparse storage, SPGrid and Taichi](docs/en/solvers.md#sparse-storage-and-assembly) | [Multicore, SIMD and GPU](docs/en/solvers.md#multicore-processors-vectorization-and-gpus) · [Parallel libraries](docs/en/software.md#linear-algebra-and-parallel-tools) |
+| Distributed computing | [Load balancing, time parallelism and multiple GPUs](docs/en/solvers.md#parallelism-and-load-balancing) · [Coupled subdomains](docs/en/coupling.md#multiscale-and-distributed-coupling) | [Sparse MPM grids](docs/en/mpm.md#parallelism-and-adaptivity) · [Multi-GPU collisions](docs/en/cloth.md#friction-and-parallel-collision-handling) |
+
+[Back to research map](#research-map) · [Case studies](#case-studies) · [Resources by topic](#resources-by-topic)
+
+### Data-driven and learned simulation
+
+#### Constitutive models and dynamics
+
+| [Learning target](docs/en/learning.md#problem-index) | [Representation and methods](docs/en/learning.md#method-index) | Physical systems |
+| --- | --- | --- |
+| [Materials](docs/en/learning.md#materials-and-constitutive-laws) | [Measurements and neural constitutive laws](docs/en/learning.md#measurements-and-constitutive-modeling) · [Data-driven homogenization](docs/en/learning.md#homogenization-and-multiscale-modeling) | [Hyperelastic calibration](docs/en/solids.md#measurements-and-material-design) · [Yarn to cloth](docs/en/cloth.md#homogenization-and-geometric-reconstruction) · [Stress fitting](docs/en/mpm.md#differentiable-simulation-and-material-identification) |
+| [State evolution](docs/en/learning.md#state-representation-and-evolution) | [States and prediction targets](docs/en/learning.md#states-and-prediction-targets) · [Sparse identification, neural ODEs and Hamiltonian networks](docs/en/learning.md#structural-priors-and-dynamics-discovery) | [Grids and fluid fields](docs/en/learning.md#grids-and-fluid-fields) · [Motion sequences](docs/en/characters.md#motion-data-and-reference-generation) |
+| Graph networks and particles | [Continuous convolutions, GNS and MeshGraphNets](docs/en/learning.md#particles-and-graph-networks) · [Layered garments](docs/en/learning.md#cloth-and-garments) | [Particle prediction and control](docs/en/sph.md#control-and-differentiable-simulation) · [Predicting garment deformation](docs/en/cloth.md#reduction-detail-transfer-and-prediction) |
+| [Reduced models and rollouts](docs/en/learning.md#representations-reduction-and-rollouts) | [Latent spaces and continuous representations](docs/en/learning.md#latent-spaces-and-continuous-representations) · [Neural operators, DeepONet and FNO](docs/en/learning.md#neural-operators) | [Multistep training and rollout error](docs/en/learning.md#multistep-training-and-rollouts) · [Neural subspaces](docs/en/solvers.md#contact-and-nonlinear-reduction) |
+
+#### Hybrid solvers and control
+
+| Task | Models and solvers | Related topics |
+| --- | --- | --- |
+| [Hybrid solvers](docs/en/learning.md#hybrid-solvers) | [Deep Ritz, PINN and PINO](docs/en/learning.md#physics-informed-networks-and-variational-learning) · [Discrete operators and corrections](docs/en/learning.md#discrete-operators-closures-and-corrections) | [Learned iterations](docs/en/learning.md#learned-iterative-solvers) · [Pressure approximation](docs/en/fluids.md#learned-solvers-and-detail-synthesis) |
+| Detail and appearance | [Super-resolution, style transfer and interface tracking](docs/en/learning.md#flow-detail-and-interfaces) · [Wrinkles and virtual try-on](docs/en/learning.md#cloth-and-garments) | [Smoke detail synthesis](docs/en/fluids.md#smoke-and-combustion) · [Learned terrain models](docs/en/terrain.md#inverse-and-data-driven-terrain-modeling) |
+| [Inference and control](docs/en/learning.md#reconstruction-and-control) | [Inference from video, audio and neural fields](docs/en/learning.md#video-sound-and-parameter-inference) · [Multiple views and physics constraints](docs/en/inverse.md#images-and-volume-data) | [Audiovisual synthesis](docs/en/sound.md#data-driven-sound-sources) · [Flow reconstruction](docs/en/fluids.md#reconstruction-and-parameter-identification) |
+| Policies and skills | [Imitation and generative control](docs/en/learning.md#character-and-robot-control) · [Fluid and soft body control](docs/en/learning.md#fluid-and-soft-body-control) | [Motion tracking](docs/en/characters.md#reinforcement-learning-and-motion-tracking) · [Skill composition](docs/en/characters.md#motion-priors-and-skill-composition) · [Robot design](docs/en/inverse.md#mechanisms-and-soft-robots) |
+
+### Case studies
+
+| Scene | Model → solver | What to measure |
+| --- | --- | --- |
+| Stacking | [Sustained contact](docs/en/rigid.md#contact-forces-and-complementarity-time-stepping) · [Dry friction](docs/en/contact.md#friction-cones-and-nonsmooth-solvers) → [Sequential impulses](docs/en/rigid.md#stacking-and-iterative-solvers) · [Projected iterations](docs/en/solvers.md#contact-iterations) | [LCP residual, jitter and overlap](docs/en/contact.md#evaluation) |
+| Elastic impact | [Tetrahedral elasticity](docs/en/solids.md#from-continuum-models-to-discrete-computation) · [IPC](docs/en/contact.md#incremental-potential-contact-ipc) → [Backward Euler](docs/en/integration.md#from-time-stepping-to-optimization) · [Projected Newton](docs/en/solvers.md#curvature-and-newton-directions) | [Minimum gap](docs/en/contact.md#computational-steps) · [Energy change and residual](docs/en/solvers.md#convergence-and-stopping-criteria) |
+| Folding sheets | [Bending energy](docs/en/cloth.md#shell-energies-and-curvature) · [Thickness and self-contact](docs/en/cloth.md#contact-thickness-and-untangling) → [C-IPC](docs/en/contact.md#literature-and-implementations) · [Initial untangling](docs/en/contact.md#intersection-curves-sidedness-and-untangling) | [Layer spacing, intersection length and stick–slip transitions](docs/en/cloth.md#multiscale-representations-and-material-validation) |
+| Snow buildup and failure | [Compaction and failure](docs/en/mpm.md#snow-and-avalanches) · [Plastic history](docs/en/mpm.md#elastoplasticity-and-yield-criteria) → [Material points](docs/en/mpm.md#basic-formulation) · [APIC transfers](docs/en/models.md#particles-and-background-grids) | [Weak-layer collapse and propagation speed](docs/en/mpm.md#data-and-benchmarks) |
+| Free-surface flow | [Free surface](docs/en/fluids.md#free-surfaces-and-multiple-scales) · [Wall flux](docs/en/coupling.md#boundary-conditions-and-exchange) → [FLIP](docs/en/fluids.md#particlegrid-transfers) · [Pressure solve](docs/en/solvers.md#pressure-and-diffusion) | [Divergence, volume and kinetic energy](docs/en/fluids.md#numerical-checks) |
+| Dam break | [Tank experiment](docs/en/fluids.md#data-and-benchmarks) · [Solid walls](docs/en/sph.md#walls-and-open-boundaries) → [DFSPH](docs/en/sph.md#pressure-and-incompressibility) · [Neighbor search](docs/en/sph.md#neighborhood-search-and-adaptivity) | [Front position, water level and pressure](docs/en/sph.md#data-and-benchmarks) |
+| Flow past an elastic plate | [Fluid–solid interface](docs/en/coupling.md#incompressible-flow-and-moving-solids) · [Elastic solid](docs/en/solids.md#active-materials-and-fluidstructure-interaction) → [Partitioned iteration](docs/en/coupling.md#coupling-strategies) · [Coupled time stepping](docs/en/integration.md#coupled-time-stepping) | [Tip deflection, lift, drag and amplitude](docs/en/coupling.md#data-and-benchmarks) |
+| Wet cloth and hair | [Capillary flow](docs/en/coupling.md#wet-fibers-and-porous-media) · [Hair friction](docs/en/cloth.md#hair-bundles-friction-and-liquids) → [Particle uptake](docs/en/sph.md#heat-transport-and-porous-media) · [Liquid–fiber coupling](docs/en/fluids.md#hair-fabric-and-porous-media) | [Retained liquid, surface films and outflow](docs/en/coupling.md#data-and-benchmarks) |
+| Sediment transport | [Shallow water waves](docs/en/fluids.md#ocean-waves-and-shallow-water) · [Grains in liquid](docs/en/coupling.md#sediment-and-multiphase-granular-flow) → [Flow accumulation](docs/en/terrain.md#drainage-extraction-and-terrain-metrics) · [Erosion and deposition](docs/en/terrain.md#hydraulic-erosion-and-sediment) | [Elevation change, water and sediment budgets](docs/en/terrain.md#data-and-benchmarks) |
+| Wind-driven branches | [Branching](docs/en/terrain.md#plant-morphology-and-development) · [Surface wind](docs/en/fluids.md#clouds-and-the-atmosphere) → [Elastic rods](docs/en/cloth.md#centerlines-cross-sections-and-material-frames) · [Wind loads and branch motion](docs/en/terrain.md#branch-and-leaf-mechanics-in-wind-animation) | [Static deflection, natural frequency and phase](docs/en/terrain.md#data-and-benchmarks) |
+| Impact sound | [Impact](docs/en/rigid.md#impact-and-restitution) · [Contact excitation](docs/en/sound.md#impact-and-sustained-contact) → [Vibration modes](docs/en/sound.md#vibration-modes-and-reduction) · [Acoustic radiation](docs/en/sound.md#sound-radiation-and-transfer) · [Ray tracing](docs/en/sound.md#geometric-acoustics) | [Spectral peaks, decay and arrival time](docs/en/sound.md#implementations-and-reproducible-experiments) |
+| Biped recovery | [Joint drives](docs/en/rigid.md#closed-loops-joints-and-actuation) · [Gait feedback](docs/en/characters.md#feedback-and-gait) → [Reference tracking](docs/en/characters.md#reinforcement-learning-and-motion-tracking) · [Policy learning](docs/en/learning.md#character-and-robot-control) | [Foot slip, recovery steps and success rate](docs/en/characters.md#controlled-experiments) |
+| Fabric fitting | [Dynamic capture](docs/en/cloth.md#capture-materials-and-inverse-problems) · [Parameter identification](docs/en/inverse.md#material-and-system-identification) → [Learning material laws](docs/en/learning.md#measurements-and-constitutive-modeling) · [Gradient checks](docs/en/inverse.md#gradient-checks) | [Shape and force under held-out loads](docs/en/inverse.md#data-and-benchmarks) |
+| Smoke capture and prediction | [Multiview plume data](docs/en/fluids.md#data-and-benchmarks) · [Multiple views](docs/en/inverse.md#images-and-volume-data) → [Density and velocity recovery](docs/en/fluids.md#reconstruction-and-parameter-identification) · [Multistep prediction](docs/en/learning.md#multistep-training-and-rollouts) | [Held-out view error](docs/en/software.md#fluids-materials-and-interfaces) · [Divergence and long-term drift](docs/en/learning.md#errors-and-physical-constraints) |
+
+### Validation and performance
+
+| [Target](docs/en/models.md#accuracy-stability-and-performance) | Comparisons and metrics | Benchmarks and experiments |
+| --- | --- | --- |
+| Model errors | [Model, spatial, temporal and iteration errors](docs/en/models.md#error-decomposition) · [Measurement uncertainty](docs/en/models.md#calibration-and-uncertainty) | [Manufactured solutions and analytic flows](docs/en/models.md#data-and-benchmarks) · [Patch tests and Cook’s membrane](docs/en/solids.md#evaluation-and-implementations) · [Oscillators and double pendulums](docs/en/integration.md#data-and-benchmarks) |
+| [Rigid bodies and contact](docs/en/rigid.md#benchmark-scenes-and-computational-cost) | [Momentum drift and joint errors](docs/en/rigid.md#conservation-and-cost) · [Misses, slip onset and penetration](docs/en/contact.md#evaluation) | [Engine comparisons](docs/en/rigid.md#engine-comparisons) · [CCD and contact benchmarks](docs/en/contact.md#implementations-and-datasets) |
+| [Fluids and materials](docs/en/fluids.md#scalability-and-validation) | [Flux, volume and dissipation](docs/en/fluids.md#numerical-checks) · [Density and kernel consistency](docs/en/sph.md#data-and-benchmarks) | [Elastic waves crossing cells](docs/en/mpm.md#data-and-benchmarks) · [Static drops, floating bodies and rising bubbles](docs/en/coupling.md#data-and-benchmarks) |
+| [Motion and control](docs/en/characters.md#evaluating-motion-and-control) | [Tracking, foot slip and recovery](docs/en/characters.md#controlled-experiments) · [Perception and naturalness](docs/en/characters.md#motion-perception-studies) | [Motion capture, biomechanics and imitation](docs/en/characters.md#motion-data-and-benchmarks) |
+| [Sound and perception](docs/en/sound.md#evaluation-and-resources) | [Audiovisual sync, localization and material recognition](docs/en/sound.md#auditory-and-audiovisual-evaluation) · [Numerical correctness and perception](docs/en/models.md#numerical-correctness-and-perception) | [Plate impacts, bubbles and room impulses](docs/en/sound.md#implementations-and-reproducible-experiments) |
+| Inference and gradients | [Parameter correlations and held-out conditions](docs/en/inverse.md#identification-and-validation) · [Directional derivatives and difference steps](docs/en/inverse.md#gradient-checks) | [Loads, views and contact events](docs/en/inverse.md#data-and-benchmarks) |
+| [Learned models](docs/en/learning.md#model-evaluation) | [Data splits and extrapolation](docs/en/learning.md#data-splits-and-extrapolation) · [Rollout errors and physical constraints](docs/en/learning.md#errors-and-physical-constraints) · [Baselines and training costs](docs/en/learning.md#baselines-and-cost) | [Resolution transfer and long rollouts](docs/en/learning.md#data-and-benchmarks) |
+| Cost and replication | [Residuals and termination](docs/en/solvers.md#convergence-and-stopping-criteria) · [Accuracy, runtime and memory](docs/en/models.md#trade-offs) · [Reproducible experiments](docs/en/models.md#reproducible-experiments) | [Sparse matrices and HPCG](docs/en/solvers.md#data-and-benchmarks) · [Diagnosing errors](docs/en/guide.md#diagnosing-errors) · [Reproduction log](docs/en/guide.md#reproduction-log) |
+
+[Back to research map](#research-map) · [Learning guide](#learning-guide) · [Resources](#resources)
+
+## Resources
+
+[Courses and literature](#courses-and-literature) · [Software and data](#software-and-data) · [Resources by topic](#resources-by-topic) · [Researchers and groups](#researchers-and-groups)
+
+### Courses and literature
+
+| Resource | Links |
+| --- | --- |
+| [Courses by topic](docs/en/courses.md#courses-by-topic) | [Physical systems](docs/en/courses.md#physical-systems) · [Computational methods](docs/en/courses.md#computational-methods) · [Numerics and prerequisites](docs/en/courses.md#numerical-methods-and-prerequisites) · [Assignments](docs/en/courses.md#assignments) · [Introductory papers](docs/en/courses.md#introductory-papers-by-topic) |
+| [Courses and open courseware](docs/en/courses.md#courses-and-open-courseware) | [Courses in Chinese](docs/en/courses.md#courses-in-chinese) · [University courses and notes](docs/en/courses.md#university-courses-and-notes) · [USTC summer courses](docs/en/courses.md#ustc-summer-courses) |
+| [Talks and workshops](docs/en/courses.md#specialized-courses-and-talks) | [Conference courses](docs/en/courses.md#conference-courses) · [Lecture notes and workshops](docs/en/courses.md#lecture-notes-and-workshops) |
+| [Books and surveys](docs/en/literature.md#books-and-surveys) | [General textbooks](docs/en/literature.md#general-textbooks) · [Specialized textbooks](docs/en/literature.md#specialized-textbooks) · [Mathematics and scientific computing](docs/en/literature.md#mathematics-and-scientific-computing) · [Surveys and tutorials](docs/en/literature.md#surveys-and-tutorials) |
+| Specialized surveys | [Rigid bodies and contact](docs/en/literature.md#rigid-bodies-and-contact) · [Deformables and slender structures](docs/en/literature.md#deformables-and-slender-structures) · [Fluids and multiphysics](docs/en/literature.md#fluids-and-multiphysics) |
+| [Natural phenomena and computing](docs/en/literature.md#natural-phenomena-sound-and-computing) | [Terrain, sound and characters](docs/en/literature.md#natural-phenomena-and-characters) · [Modeling and solvers](docs/en/literature.md#modeling-and-solvers) · [Inverse problems and learning](docs/en/literature.md#inverse-problems-and-learning) |
+| [Paper and code search](docs/en/literature.md#conferences-journals-and-search) | [Conferences and specialist venues](docs/en/literature.md#conferences-and-specialist-venues) · [Journals and proceedings](docs/en/literature.md#journals-and-proceedings) · [Databases and citations](docs/en/literature.md#literature-and-code-search) · [Chinese-language communities and archives](docs/en/literature.md#chinese-language-communities-and-archives) |
+| Paper lists and reproduction | [Physics-Based Animation](https://www.physicsbasedanimation.com/) · [Ke-Sen Huang](https://kesen.realtimerendering.com/) · [Graphics Replicability](https://github.com/GraphicsReplicability/replicability.graphics) |
+
+### Software and data
+
+| Category | Links |
+| --- | --- |
+| Engines and libraries | [Rigid and articulated bodies](docs/en/software.md#rigid-and-articulated-bodies) · [Deformables and contact](docs/en/software.md#deformables-and-contact) · [Natural phenomena and characters](docs/en/software.md#natural-phenomena-and-characters) · [Differentiable and learned simulation](docs/en/software.md#differentiable-and-learned-simulation) |
+| Solids and geometry | [Geometry and spatial discretization](docs/en/software.md#geometry-and-spatial-discretization) · [Elasticity, cloth and rods](docs/en/software.md#elasticity-cloth-and-rods) · [Geometric queries and contact solvers](docs/en/software.md#geometric-queries-and-contact-solvers) |
+| [Fluids and continua](docs/en/software.md#fluids-and-continua) | [Grids, transfers and transport](docs/en/software.md#grids-transfers-and-transport) · [SPH, MPM and multiphysics](docs/en/software.md#sph-material-points-and-coupling) |
+| Engineering and production | [Linear algebra and parallel tools](docs/en/software.md#linear-algebra-and-parallel-tools) · [Animation, scene formats and experiments](docs/en/software.md#production-and-experimentation) |
+| [Data and benchmarks](docs/en/software.md#implementations-and-experimental-data) | [Geometry, contact and structures](docs/en/software.md#geometry-contact-and-structures) · [Fluid and interface tests (SPHERIC, ScalarFlow, Turek–Hron)](docs/en/software.md#fluids-materials-and-interfaces) · [Motion, sound and landforms](docs/en/software.md#motion-sound-and-landforms) |
+
+### Resources by topic
+
+| Topic and reading | Software | Data and tests |
+| --- | --- | --- |
+| **[Rigid and articulated bodies](docs/en/rigid.md#rigid-body-surveys-and-implementations)**<br>[Surveys](docs/en/rigid.md#books-and-surveys) · [Notes](docs/en/rigid.md#courses-and-implementations) | [MuJoCo and RBDL](docs/en/rigid.md#multibody-libraries-and-engines) | [Engine comparisons](docs/en/rigid.md#engine-comparisons) · [Conservation and cost](docs/en/rigid.md#conservation-and-cost) |
+| **[Deformable bodies and finite elements](docs/en/solids.md#literature-courses-and-implementations)**<br>[Elasticity and fracture](docs/en/solids.md#foundations-and-surveys) · [Courses](docs/en/courses.md#physical-systems) | [Vega FEM and PolyFEM](docs/en/solids.md#courses-code-and-benchmarks) | [Patch tests, locking and inversion](docs/en/solids.md#evaluation-and-implementations) |
+| **[Cloth and slender structures](docs/en/cloth.md#literature-code-and-data)**<br>[Knits and hair](docs/en/cloth.md#books-and-surveys) | [ARCSim and DisMech](docs/en/cloth.md#courses-and-software) | [Tension, drape and friction](docs/en/cloth.md#multiscale-representations-and-material-validation) |
+| **[Fluid animation](docs/en/fluids.md#literature-and-implementations)**<br>[Books and surveys](docs/en/fluids.md#books-and-surveys) · [Notes](docs/en/fluids.md#courses-and-notes) | [Mantaflow and Jet](docs/en/fluids.md#open-source-implementations) | [Plumes and dam breaks](docs/en/fluids.md#data-and-benchmarks) · [Numerical checks](docs/en/fluids.md#numerical-checks) |
+| **[SPH](docs/en/sph.md#topic-index)**<br>[Surveys](docs/en/sph.md#books-and-surveys) · [Tutorials](docs/en/sph.md#courses-and-notes) | [SPlisHSPlasH and PySPH](docs/en/sph.md#open-source-implementations) | [Hydrostatics and dam breaks](docs/en/sph.md#data-and-benchmarks) |
+| **[MPM and grains](docs/en/mpm.md#topic-index)**<br>[MPM surveys](docs/en/mpm.md#books-and-surveys) · [MPM notes](docs/en/mpm.md#courses-and-notes) | [Taichi MPM, Ziran and Chrono](docs/en/mpm.md#open-source-implementations) | [Columns, snow and plastic solids](docs/en/mpm.md#data-and-benchmarks) |
+| **[Multiphysics](docs/en/coupling.md#topic-index)**<br>[Coupling surveys](docs/en/coupling.md#books-and-surveys) · [Courses](docs/en/coupling.md#courses-and-notes) | [preCICE, STARK and El Topo](docs/en/coupling.md#open-source-implementations) | [FSI and rising bubbles](docs/en/coupling.md#data-and-benchmarks) |
+| **[Terrain and vegetation](docs/en/terrain.md#topic-index)**<br>[Books](docs/en/terrain.md#books-and-surveys) · [Lecture notes](docs/en/terrain.md#courses-and-notes) | [Landlab and L-Py](docs/en/terrain.md#open-source-implementations) | [Elevation data and ICTree](docs/en/terrain.md#data-and-benchmarks) |
+| **[Physics-based sound](docs/en/sound.md#topic-index)**<br>[Acoustics surveys](docs/en/sound.md#books-and-surveys) · [Notes](docs/en/sound.md#courses-and-notes) | [ModalSound and Steam Audio](docs/en/sound.md#open-source-implementations) | [Source, room and binaural data](docs/en/sound.md#data-and-benchmarks) · [Experiments](docs/en/sound.md#implementations-and-reproducible-experiments) |
+| **[Characters and biological motion](docs/en/characters.md#implementations-and-controlled-experiments)**<br>[Surveys](docs/en/characters.md#surveys) · [Courses](docs/en/courses.md#physical-systems) | [DeepMimic and OpenSim](docs/en/characters.md#courses-and-implementations) | [AMASS and gait data](docs/en/characters.md#motion-data-and-benchmarks) |
+| **[Collision and contact](docs/en/contact.md#surveys-implementations-and-benchmarks)**<br>[Detection and contact mechanics](docs/en/contact.md#books-courses-and-surveys) | [FCL and IPC Toolkit](docs/en/contact.md#implementations-and-datasets) | [CCD and friction tests](docs/en/contact.md#evaluation) |
+| **[Inference and derivatives](docs/en/inverse.md#references-and-experiments)**<br>[Surveys](docs/en/inverse.md#books-and-surveys) · [Design gradients](docs/en/inverse.md#courses-and-notes) | [JAX, DiffPD and ΦFlow](docs/en/inverse.md#implementations-and-tools) | [Fabric, images and sound](docs/en/inverse.md#data-and-benchmarks) |
+| **[Modeling](docs/en/models.md#learning-resources-and-implementations)**<br>[Books](docs/en/models.md#books-and-surveys) · [Geometry notes](docs/en/models.md#courses-and-notes) | [TetGen, libigl and MFEM](docs/en/models.md#implementations-and-tools) | [Exact solutions and experiments](docs/en/models.md#data-and-benchmarks) · [Test settings](docs/en/models.md#reproducible-experiments) |
+| **[Time stepping](docs/en/integration.md#references-and-experiments)**<br>[Books](docs/en/integration.md#books-and-surveys) · [IVPs](docs/en/integration.md#foundations-and-further-reading) · [Constraints](docs/en/integration.md#courses-and-notes) | [SUNDIALS and DiffPD](docs/en/integration.md#implementations-and-tools) | [Oscillators, pendulums and projection](docs/en/integration.md#data-and-benchmarks) |
+| **[Solvers and parallelism](docs/en/solvers.md#references-and-experiments)**<br>[Optimization](docs/en/solvers.md#books-and-surveys) · [Iteration methods](docs/en/solvers.md#courses-and-notes) | [PETSc and hypre](docs/en/solvers.md#implementations-and-tools) | [Sparse matrices, HPCG and applications](docs/en/solvers.md#data-and-benchmarks) |
+| **[Learned simulation](docs/en/learning.md#data-implementations-and-benchmarks)**<br>[Surveys](docs/en/learning.md#books-and-surveys) · [Courses and examples](docs/en/learning.md#courses-and-notes) | [GNS and DeepXDE](docs/en/learning.md#implementations-and-tools) | [PDEBench and The Well](docs/en/learning.md#data-and-benchmarks) |
+
+### Researchers and groups
+
+[Researcher directory](docs/en/people.md) · [A–D](docs/en/people.md#names-ad) · [E–H](docs/en/people.md#names-eh) · [I–L](docs/en/people.md#names-il) · [M–R](docs/en/people.md#names-mr) · [S–Z](docs/en/people.md#names-sz) · [Labs and groups](docs/en/people.md#research-groups)
+
+[Back to top](#awesome-simulation) · [Research map](#research-map) · [Resources](#resources)
+
+[Repository](https://github.com/Housz/awesome-simulation) · [English archive](https://github.com/Housz/awesome-simulation/blob/afcf7d52d47fbee177d682768bf54764c92990a3/README_EN.md) · [Chinese archive](https://github.com/Housz/awesome-simulation/blob/a5d7003d1ace87a3d35340826f194caaede53bc6/README.md) · [Report an issue](https://github.com/Housz/awesome-simulation/issues)
+
+Thanks to [@Xayah](https://www.zhihu.com/people/f85784fe67a5105f265aed3a791f2c8d), [@胡虎互护呼](https://www.zhihu.com/people/81508c1d5969bb797f8e3f9c94acf68b) and [@Minchen Li](https://www.zhihu.com/people/9f3ee58deeb19551bd92d9591e4503d7) for their contributions.
