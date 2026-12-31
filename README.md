@@ -1,3 +1,9 @@
+> 🚀 **[Awesome Simulation 全新版本](docs/README.md)**　|　[English](docs/en/README.md)
+>
+> 更全面、更系统的物理模拟与动画研究资源库，涵盖 21 个专题、500+ 个研究方向与技术条目。
+>
+> 📖 [学习指南](docs/guide.md)　·　🗺️ [研究地图](docs/README.md#研究地图)　·　📚 [文献与综述](docs/literature.md)　·　💻 [软件与工具](docs/software.md)　·　👥 [研究者与团队](docs/people.md)
+
 整理一下基于物理的模拟/动画（Physics based simulation/animation）方向的课程、研究者、文献和代码等资源.持续更新，欢迎补充！
 
 [GitHub: github.com/Housz/awesome-simulation](https://github.com/Housz/awesome-simulation) 

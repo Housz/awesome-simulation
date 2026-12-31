@@ -1,3 +1,9 @@
+> 🚀 **[The new Awesome Simulation](docs/en/README.md)**　|　[中文](docs/README.md)
+>
+> A more comprehensive, structured collection of resources for physics-based simulation and animation, with 21 guides covering 500+ research areas and techniques.
+>
+> 📖 [Learning guide](docs/en/guide.md)　·　🗺️ [Research map](docs/en/README.md#research-map)　·　📚 [Literature and surveys](docs/en/literature.md)　·　💻 [Software and tools](docs/en/software.md)　·　👥 [Researchers and groups](docs/en/people.md)
+
 # Awesome Physics-Based Simulation / Animation
 
 A curated list of courses, researchers, literature, code, and other resources for physics-based simulation and animation. Continuously updated, contributions are welcome!
