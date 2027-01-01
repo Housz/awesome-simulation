@@ -401,6 +401,8 @@ SuiteSparse：[https://people.engr.tamu.edu/davis/suitesparse.html](https://peop
 
 未完待续......
 
+BotsTest AI Lab：[BotsTest AI Lab](https://ai.botstest.com/) 基于 Three.js WebGL 与 MuJoCo 4.2.0 WASM / Rapier3D WASM / Cannon-es 三物理引擎的免费浏览器端 3D 机器人仿真平台，内置 74 款官方机器人模型与 35 个场景。
+
 ## 7 Conferences & Journals
 
 ### Conferences
